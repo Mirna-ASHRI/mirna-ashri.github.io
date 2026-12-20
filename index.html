@@ -86,7 +86,7 @@ h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:6px 0 22px}
 .cta{text-align:center;background:var(--blush);border-radius:32px;padding:44px 22px}
 .cta a{display:inline-block;margin-top:14px;padding:12px 26px;border-radius:99px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600}
 [data-theme=dark] .cta a,[data-theme=dark] .chips a:hover,[data-theme=dark] .lens-tabs button[aria-pressed=true]{color:#2a1018}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@keyframes fade{to{opacity:0}}@media(prefers-reduced-motion:reduce){*:not(.bubble){animation:none!important;transition:none!important}.bubble{animation:fade 1.2s forwards!important}}
 
 .nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;padding:12px 0;background:linear-gradient(var(--bg) 80%,transparent);scrollbar-width:none;margin-top:10px}
 .nav::-webkit-scrollbar{display:none}
@@ -134,6 +134,17 @@ a,button,summary,.stop,.lang,.fl button,.nav a{cursor:var(--flask)!important}
 .bubble{position:fixed;z-index:50;pointer-events:none;border-radius:50%;border:1.5px solid var(--rose);background:rgba(255,255,255,.55);animation:rise 1s ease-out forwards}
 @keyframes rise{to{transform:translateY(-46px) scale(.3);opacity:0}}
 @media(hover:none){.bubble{display:none}}
+
+.bubble{border:2px solid var(--deep);background:radial-gradient(circle at 30% 30%,#fff 0,rgba(255,255,255,.6) 18%,rgba(232,88,141,.3) 70%);box-shadow:0 0 12px rgba(232,88,141,.6),inset 0 0 6px rgba(255,255,255,.85);animation:rise 1.5s ease-out forwards;opacity:1}
+@keyframes rise{0%{opacity:1}to{transform:translateY(-80px) scale(.3);opacity:0}}
+.ph{gap:18px;margin-top:20px}
+.ph a{width:250px;padding:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 28px rgba(177,49,106,.25);transform:rotate(-2deg);transition:transform .3s,box-shadow .3s}
+.ph a:nth-child(even){transform:rotate(2deg)}
+.ph a:hover{transform:rotate(0) scale(1.07);box-shadow:0 18px 36px rgba(177,49,106,.35)}
+.ph img{border-radius:6px}
+#lb{position:fixed;inset:0;z-index:100;background:rgba(20,8,14,.85);display:none;place-items:center;padding:20px}
+#lb.on{display:grid}#lb img{max-width:94vw;max-height:90vh;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+@media(max-width:600px){.ph a{width:calc(50% - 10px)}}
 </style>
 </head>
 <body>
@@ -330,18 +341,7 @@ const S=[
 ["Computational chemistry","AMS (DFT),ORCA,MOPAC,AutoDock Vina,GROMACS,CHARMM,AMBER,PLANTS,VMD,GaussView,PyMOL,Open Babel,DataWarrior,YASARA"],
 ["Methods","DFT,Molecular modelling,Docking,Molecular dynamics,QSAR/QSPR,Descriptors & fingerprints,Molecular similarity,Chemical-space analysis,Applicability domain,Virtual screening,IRC / reaction pathways,MM/PBSA,Structure–property analysis"],
 ["Programming & data science","Python,RDKit,NumPy,Pandas,SciPy,scikit-learn,XGBoost,Matplotlib,Jupyter,SQL,Bash,GitHub,Linux,Conda,Streamlit"],
-["Experimental","Multi-step organic synthesis,Chiral resolution,Reflux & work-up,Crystallisation,TLC,Polarimetry,Ionic liquid synthesis & purification,NMR,ATR-FTIR,DSC,Spectrofluorimetry,Pharmaceutical analysis,Coursework: HRMS,Coursework: HPLC,Coursework: X-ray crystallography"],
-["Research interests","CADD,Environmental cheminformatics,Mass spectrometry,Metabolomics,ML for molecular design,Quantum chemistry,ML for catalysis,Neuropharmacology"]])],
-['interests','Interests','What drives me','Research interests',()=>grid([
-["Computational drug discovery & CADD","","Docking, virtual screening, structure-based design",["Applying computer-aided drug design to identify and optimise bioactive compounds, including candidates for neurological diseases."]],
-["Environmental cheminformatics","","Contaminants, fate, toxicity prediction",["Applying predictive modelling to characterise the occurrence, fate and toxicity of environmental contaminants and their transformation products."]],
-["Analytical chemistry & mass spectrometry","","Non-targeted analysis, compound identification",["Combining analytical measurements with computational tools to detect, annotate and identify compounds in complex samples."]],
-["Metabolomics & multi-omics","","Metabolomics, proteomics, systems-level data",["Integrating omics data with statistical and machine learning methods to uncover molecular signatures and biological mechanisms."]],
-["AI & machine learning for molecular design","","QSAR/QSPR, representations, interpretability",["Developing interpretable and physics-informed predictive models that combine chemical knowledge with experimental data."]],
-["Medicinal chemistry & neuropharmacology","","Structure–activity relationships, optimisation",["Relating molecular properties to biological activity to guide the rational design of therapeutics for neurological disease."]],
-["Cheminformatics & molecular modelling","","Descriptors, fingerprints, computational methods",["Integrating chemical descriptors, molecular fingerprints and computational methods to investigate molecular behaviour."]],
-["Quantum chemistry & computational catalysis","","Reactivity, binding, activity and selectivity",["Using electronic-structure calculations and molecular simulation to understand the atomic-scale origins of reactivity, binding and catalytic performance."]],
-["Machine learning for materials & catalysis","","Interatomic potentials, transfer learning, CO₂ hydrogenation",["Applying data-efficient machine learning and transfer learning to oxide–metal interfaces, reducing DFT data requirements while preserving physical accuracy."]]])],
+["Experimental","Multi-step organic synthesis,Chiral resolution,Reflux & work-up,Crystallisation,TLC,Polarimetry,Ionic liquid synthesis & purification,NMR,ATR-FTIR,DSC,Spectrofluorimetry,Pharmaceutical analysis,Coursework: HRMS,Coursework: HPLC,Coursework: X-ray crystallography"]])],
 ['publications','Publications','Output','Publications',()=>grid([
 ["Poster presentation","2026","2026 Strasbourg Summer School on Chemoinformatics",["Aqueous solubility prediction using hybrid molecular representations."]],
 ["Manuscripts in preparation","","I am currently working on two manuscripts.",["Titles and journals will be added once the manuscripts are submitted."],[],"In progress"]])],
@@ -374,7 +374,11 @@ const ab=document.getElementById('about');
 ab.insertAdjacentHTML('beforeend',`<details class="item" style="margin-top:30px"><summary><div><h3>Read my full academic summary</h3></div></summary><p>I am an Erasmus Mundus Joint Master’s student in Chemoinformatics+ at NOVA University Lisbon and the University of Strasbourg, specialising in organic chemistry. I hold a BSc in Pharmaceutical Sciences from Mansoura University (GPA 3.96/4.00, ranked 7th among 850 students), and my training combines quantum chemistry, DFT calculations and physical organic chemistry with applied machine learning.</p><p>My research centres on QSAR/QSPR modelling and the question of how molecular representation shapes what a model can learn. At LAQV-REQUIMTE (NOVA FCT) I develop machine-learning models for molecular activity, compare descriptors and fingerprints, analyse chemical space, and use validation and applicability-domain analysis to establish where predictions can be trusted. I complement this with virtual screening, molecular docking and reproducible Python/RDKit workflows. In parallel, I synthesised and characterised pharmaceutical ionic liquids (NMR, ATR-FTIR, DSC), which grounds my computational work in measurable physicochemical behaviour.</p><p>I have applied these skills in independent projects, including a solubility-prediction study on roughly 9,980 compounds, presented as a poster at the 2026 Strasbourg Summer School on Chemoinformatics, and in Kaggle competitions on photostability and mass-spectra-based structure prediction. I also work as a teaching and research assistant in analytical chemistry at Mansoura University and have led international volunteer teams in European associations. My master’s thesis on computational fragment screening is planned at the University of Münster, and I aim to pursue a PhD in data-efficient machine learning and DFT for the design of sustainable catalytic materials.</p></details>`);
 </script>
 <script src="i18n.js">
-if(!calm){let last=0;addEventListener('mousemove',e=>{const t=Date.now();if(t-last<70)return;last=t;const s=5+Math.random()*9,b=document.createElement('span');b.className='bubble';b.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX+Math.random()*10-2}px;top:${e.clientY+Math.random()*10+8}px`;document.body.appendChild(b);setTimeout(()=>b.remove(),1000)})}
+{let last=0;addEventListener('mousemove',e=>{const t=Date.now();if(t-last<45)return;last=t;const s=12+Math.random()*18,b=document.createElement('span');b.className='bubble';b.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX+Math.random()*16-8}px;top:${e.clientY+Math.random()*10+10}px`;document.body.appendChild(b);setTimeout(()=>b.remove(),1500)})}
+// lightbox
+const lb=document.createElement('div');lb.id='lb';lb.innerHTML='<img alt="">';document.body.appendChild(lb);
+lb.onclick=()=>lb.classList.remove('on');addEventListener('keydown',e=>e.key==='Escape'&&lb.classList.remove('on'));
+document.addEventListener('click',e=>{const a=e.target.closest('.ph a');if(!a)return;e.preventDefault();lb.querySelector('img').src=a.href;lb.classList.add('on')});
 </script>
 </body>
 </html>
