@@ -3,869 +3,346 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mirna Ashri - Chemoinformatics/ Computational Chemist/ Medicinal Organic Chemistry</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<title>Mirna Ashri · Chemoinformatics &amp; Computational Chemistry</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#fff5f8; --card:#ffffff; --ink:#3b1e2b; --muted:#8a6577;
-  --rose:#e8588d; --deep:#b1316a; --blush:#ffd9e6; --petal:#fbbfd4; --line:#f6d3e0;
-  --serif:'Fraunces',Georgia,serif; --sans:'Figtree',system-ui,sans-serif;
-  --tube:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cg transform='rotate(-35 16 16)'%3E%3Cpath d='M11 3h10v2h-1.5v17a3.5 3.5 0 0 1-7 0V5H11z' fill='white' stroke='%23b1316a' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M12.5 15h7v7a3.5 3.5 0 0 1-7 0z' fill='%23e8588d'/%3E%3Ccircle cx='15' cy='12' r='1' fill='%23e8588d'/%3E%3C/g%3E%3C/svg%3E") 7 5, auto;
-  --flask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M12 3h8v2h-1.5v7l6.5 12a2.5 2.5 0 0 1-2.2 3.7H9.2A2.5 2.5 0 0 1 7 24l6.5-12V5H12z' fill='white' stroke='%23b1316a' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M10.5 20h11l3 5.5a1 1 0 0 1-.9 1.5H8.4a1 1 0 0 1-.9-1.5z' fill='%23e8588d'/%3E%3C/svg%3E") 16 4, pointer;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.65;cursor:var(--tube);min-height:100vh;
-  background-image:radial-gradient(circle at 12% 8%,#ffe3ee 0,transparent 38%),radial-gradient(circle at 92% 90%,#ffd1e3 0,transparent 35%);background-attachment:fixed}
-a,button,.tab{cursor:var(--flask)}
-a{color:var(--deep);text-underline-offset:3px}
-
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;z-index:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='97'%3E%3Cpath d='M28 2l26 15v30L28 62 2 47V17z M28 62v33 M2 47L0 48 M54 47l2 1' fill='none' stroke='%23f3b9cf' stroke-width='1' opacity='.55'/%3E%3C/svg%3E")}
-
-.shell{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:0 22px 70px}
-
-/* hero */
-.hero{padding:64px 0 30px;display:flex;gap:34px;align-items:center;flex-wrap:wrap}
-.avatar{width:132px;height:132px;border-radius:50%;background:linear-gradient(135deg,var(--petal),var(--rose));display:grid;place-items:center;
-  font-family:var(--serif);font-size:46px;color:#fff;border:5px solid #fff;box-shadow:0 10px 30px rgba(232,88,141,.28);overflow:hidden;flex:none}
-.avatar img{width:100%;height:100%;object-fit:cover}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,6vw,4rem);line-height:1.05;margin:0;letter-spacing:-.02em}
-.hero .role{font-family:var(--serif);font-style:italic;font-size:1.3rem;color:var(--deep);margin:10px 0 2px}
-.hero .where{color:var(--muted);margin:0 0 14px}
-.chips{display:flex;gap:10px;flex-wrap:wrap}
-.chips a{padding:7px 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:500;font-size:.92rem;transition:background .2s,color .2s}
-.chips a:hover{background:var(--rose);color:#fff;border-color:var(--rose)}
-
-/* tabs */
-.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:12px 4px;margin:0 -4px 8px;background:linear-gradient(var(--bg) 80%,transparent);scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:none;border:1px solid transparent;background:transparent;color:var(--muted);font:500 .95rem var(--sans);padding:9px 16px;border-radius:999px;transition:all .2s}
-.tab:hover{background:var(--blush);color:var(--deep)}
-.tab[aria-selected="true"]{background:var(--rose);color:#fff;box-shadow:0 6px 16px rgba(232,88,141,.32)}
-.tab:focus-visible,a:focus-visible{outline:2px solid var(--deep);outline-offset:2px}
-
-/* panels */
-.panel{display:none;animation:fill .45s ease}
-.panel.on{display:block}
-@keyframes fill{from{clip-path:inset(100% 0 0 0);opacity:.2}to{clip-path:inset(0);opacity:1}} /* liquid filling the tube */
-h2{font-family:var(--serif);font-weight:600;font-size:2rem;margin:22px 0 18px}
-h3{font-family:var(--serif);font-weight:600;font-size:1.2rem;margin:0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 26px;margin-bottom:16px;box-shadow:0 8px 24px rgba(177,49,106,.06)}
-.card .head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline}
-.date{color:var(--deep);font-weight:500;font-size:.9rem;white-space:nowrap}
-.sub{color:var(--muted);margin:2px 0 10px;font-style:italic;font-family:var(--serif)}
-.card ul{margin:8px 0 0;padding-left:20px}
-.card li{margin:5px 0;max-width:70ch}
-.card li::marker{color:var(--rose)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
-.tag{background:var(--blush);color:var(--deep);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:500}
-.badge{display:inline-block;background:var(--deep);color:#fff;border-radius:999px;padding:2px 11px;font-size:.78rem;margin-left:8px;vertical-align:middle}
-.lead{font-family:var(--serif);font-size:1.18rem;line-height:1.75;max-width:68ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
-.grid .card{margin:0}
-.stat{font-family:var(--serif);font-size:2.2rem;color:var(--rose);line-height:1}
-.empty{border:2px dashed var(--petal);border-radius:22px;padding:30px;color:var(--muted);text-align:center;background:#fff9fb}
-footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:40px}
-
-/* bubbles trailing the cursor */
-.bubble{position:fixed;z-index:50;pointer-events:none;border-radius:50%;border:1.5px solid var(--rose);background:rgba(255,255,255,.55);animation:rise 1s ease-out forwards}
-@keyframes rise{to{transform:translateY(-46px) scale(.3);opacity:0}}
-@media (hover:none){.bubble{display:none}}
-@media (prefers-reduced-motion:reduce){.panel{animation:none}.bubble{display:none}html{scroll-behavior:auto}}
-@media (max-width:600px){.hero{padding-top:36px}.card{padding:20px}}
-
-/* podcasts */
-.pods{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-.pod{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(177,49,106,.06);display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
-.pod:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(177,49,106,.16)}
-.cover{position:relative;display:block;aspect-ratio:1/1;background:linear-gradient(135deg,var(--petal),var(--rose));overflow:hidden}
-.cover img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.pod:hover .cover img{transform:scale(1.05)}
-.play{position:absolute;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--deep);display:grid;place-items:center;box-shadow:0 8px 20px rgba(59,30,43,.3);transition:transform .2s,background .2s,color .2s}
-.play svg{width:15px;height:15px;margin-left:2px}
-.cover:hover .play{transform:scale(1.12);background:var(--rose);color:#fff}
-.pod .info{padding:18px 22px 22px}
-.pod .role{color:var(--deep);font-weight:600;font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
-.pod p{margin:6px 0 10px}
-.pod .on{font-size:.85rem;color:var(--muted)}
-
-/* languages */
-.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.lang{display:flex;flex-direction:column;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 20px;box-shadow:0 6px 18px rgba(177,49,106,.05)}
-.lang b{font-family:var(--serif);font-size:1.25rem;font-weight:600}
-.lang .tag{align-self:flex-start}
-
-/* quotes */
-.quote{position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rose);border-radius:22px;padding:24px 28px 20px 34px;margin-bottom:16px;box-shadow:0 8px 24px rgba(177,49,106,.06)}
-.quote p{font-family:var(--serif);font-size:1.25rem;line-height:1.6;margin:0 0 10px;max-width:60ch}
-.quote cite{display:block;font-style:normal;color:var(--deep);font-weight:600}
-.quote small{display:block;color:var(--muted);margin-top:2px}
-.academic{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px 34px;box-shadow:0 8px 24px rgba(177,49,106,.06);margin-bottom:16px}
-.academic .lead{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;max-width:none;width:100%;font-size:1.08rem;margin:0 0 1.5em}
-.academic .lead:last-child{margin-bottom:0}
-@media (max-width:600px){.academic{padding:22px}.academic .lead{text-align:left}}
-.proj{background:var(--card);border:1px solid var(--line);border-radius:22px;margin-bottom:16px;box-shadow:0 8px 24px rgba(177,49,106,.06);overflow:hidden;transition:box-shadow .25s}
-.proj:hover,.proj[open]{box-shadow:0 14px 32px rgba(177,49,106,.14)}
-.proj summary{list-style:none;cursor:var(--flask);padding:22px 26px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-.proj summary::-webkit-details-marker{display:none}
-.proj .ptop{flex:1;min-width:0}
-.chev{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blush);color:var(--deep);display:grid;place-items:center;transition:transform .3s,background .2s,color .2s}
-.proj[open] .chev{transform:rotate(180deg);background:var(--rose);color:#fff}
-.proj summary:hover .chev{background:var(--rose);color:#fff}
-.proj .body{padding:4px 26px 24px;border-top:1px dashed var(--petal)}
-.proj ul{margin:14px 0 0;padding-left:20px}
-.proj li{margin:6px 0;max-width:74ch}
-.proj li::marker{color:var(--rose)}
-.gh{display:inline-block;margin-top:8px;padding:4px 14px;border-radius:999px;background:var(--deep);color:#fff;font-size:.82rem;font-weight:600;text-decoration:none;transition:background .2s}
-.gh:hover{background:var(--rose)}
-.hint{color:var(--muted);font-size:.9rem;margin:-6px 0 16px}
-.docs{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
-.doc{width:170px;text-decoration:none;color:var(--deep);font-size:.82rem;font-weight:600;display:block}
-.doc .thumb{display:block;aspect-ratio:4/3;border-radius:14px;border:1px solid var(--line);background:linear-gradient(135deg,var(--blush),var(--petal));overflow:hidden;margin-bottom:6px;transition:transform .25s,box-shadow .25s}
-.doc img{width:100%;height:100%;object-fit:cover;display:block}
-.doc:hover .thumb{transform:translateY(-3px);box-shadow:0 10px 22px rgba(177,49,106,.2)}
-.card li,.proj li,.quote p,.lead{max-width:none}
-.card li,.proj li,.card p,.proj p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto}
-.card .sub,.proj .sub,.card .head,.pod p,.doc{text-align:left}
-@media (max-width:600px){.card li,.proj li,.card p,.proj p{text-align:left}}
-  /* centered hero */
-.hero{flex-direction:column;justify-content:center;text-align:center;gap:18px;padding:56px 0 20px}
-.chips{justify-content:center}
-
-/* tab bar with arrows (carousel) */
-.tabwrap{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:10px 0;margin-bottom:8px;background:linear-gradient(var(--bg) 80%,transparent)}
-.tabs{position:static;flex:1;min-width:0;margin:0;padding:6px 4px;background:none;scroll-behavior:smooth}
-.tabs>.tab:first-child{margin-left:auto}
-.tabs>.tab:last-child{margin-right:auto}
-.arrow{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--deep);display:grid;place-items:center;box-shadow:0 6px 16px rgba(177,49,106,.12);transition:background .2s,color .2s,opacity .2s}
-.arrow:hover:not(:disabled){background:var(--rose);color:#fff}
-.arrow:disabled{opacity:.35;cursor:default}
-
-/* about: stats and section headings */
-.stats{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
-.sec{font-size:1.6rem;margin:30px 0 14px}
-
-/* project video and buttons */
-.vid{width:100%;border-radius:16px;margin-top:16px;background:#000;display:block}
-.gh{margin-right:8px}
-.event{display:inline-block;margin:8px 0 0;padding:4px 14px;border-radius:999px;background:var(--blush);color:var(--deep);font-size:.84rem;font-weight:600}
-  /* video thumbnail link */
-.vlink{position:relative;display:block;margin-top:16px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,var(--petal),var(--rose))}
-.vlink img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.vlink:hover img{transform:scale(1.03)}
-.vlink .play{right:auto;bottom:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px}
-.vlink .play svg{width:22px;height:22px}
-.vlink:hover .play{transform:translate(-50%,-50%) scale(1.1);background:var(--rose);color:#fff}
-.vcap{position:absolute;left:14px;bottom:12px;background:rgba(255,255,255,.92);color:var(--deep);font-size:.8rem;font-weight:600;padding:3px 12px;border-radius:999px}
-
-/* project report pictures */
-.rep{display:block;width:100%;border-radius:14px;border:1px solid var(--line);margin-top:16px;transition:box-shadow .25s}
-.rep:hover{box-shadow:0 10px 24px rgba(177,49,106,.2)}
-
-/* photos side by side */
-.card>.doc,.proj .body>.doc{display:inline-block!important;margin:16px 14px 0 0;vertical-align:top}
-
-/* profile photo crop and space for the buttons */
-.avatar{aspect-ratio:1/1}
-.avatar img{object-position:50% 15%}
-.shell .hero{padding-top:70px}
-
-  /* dark mode */
-.ctrl{position:absolute;top:14px;right:22px;z-index:20;display:flex;gap:8px}
-.ctrl select,.ctrl button{height:38px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--deep);font:500 .88rem var(--sans);padding:0 12px;box-shadow:0 6px 16px rgba(177,49,106,.12)}
-.ctrl button{width:38px;padding:0;font-size:1.05rem}
+:root{--bg:#fff5f8;--card:#fff;--ink:#3b1e2b;--muted:#8a6577;--rose:#e8588d;--deep:#b1316a;--blush:#ffd9e6;--petal:#fbbfd4;--line:#f6d3e0;--serif:'Fraunces',Georgia,serif;--sans:'Figtree',system-ui,sans-serif}
 [data-theme=dark]{--bg:#1c1017;--card:#2a1823;--ink:#fbe9f1;--muted:#c9a8b8;--rose:#f06ca1;--deep:#ff9fc8;--blush:#43202f;--petal:#7a3553;--line:#4a2838;color-scheme:dark}
-[data-theme=dark] body{background-image:radial-gradient(circle at 12% 8%,#3a1627 0,transparent 40%),radial-gradient(circle at 92% 90%,#34132a 0,transparent 38%)}
-[data-theme=dark] body::before{opacity:.18}
-[data-theme=dark] .empty{background:#241420}
-[data-theme=dark] .avatar{border-color:var(--card)}
-[data-theme=dark] .play{background:var(--card);color:var(--deep)}
-[data-theme=dark] .vcap{background:rgba(42,24,35,.92)}
-[data-theme=dark] .tab[aria-selected="true"],[data-theme=dark] .badge,[data-theme=dark] .gh,[data-theme=dark] .chips a:hover,[data-theme=dark] .arrow:hover:not(:disabled),[data-theme=dark] .proj[open] .chev,[data-theme=dark] .proj summary:hover .chev,[data-theme=dark] .cover:hover .play,[data-theme=dark] .vlink:hover .play,[data-theme=dark] a.tag:hover{color:#2a1018}
-  
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.6}
+.shell{max-width:1040px;margin:0 auto;padding:0 22px 70px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;margin:0}
+.theme{position:fixed;top:14px;right:18px;z-index:20;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:1rem}
+
+/* HERO */
+.hero{position:relative;min-height:88vh;display:grid;place-items:center;text-align:center;overflow:hidden;border-radius:0 0 40px 40px;margin:0 -22px;padding:60px 22px}
+#mol{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;z-index:1;pointer-events:none}
+.hero .in a,.hero .in button{pointer-events:auto}
+.avatar{width:min(190px,48vw);height:min(190px,48vw);border-radius:50%;margin:0 auto 18px;background:linear-gradient(135deg,var(--petal),var(--rose));border:5px solid var(--card);box-shadow:0 10px 30px rgba(232,88,141,.3);display:grid;place-items:center;color:#fff;font:600 3.4rem var(--serif);overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.hero h1{font-size:clamp(2.6rem,8vw,5.2rem);line-height:1;letter-spacing:-.03em}
+.hero h1 em{color:var(--rose)}
+.typed{font:italic 1.35rem var(--serif);color:var(--deep);margin:16px 0 6px;min-height:2em}
+.typed span{border-right:2px solid var(--rose);padding-right:3px}
+.sub{color:var(--muted);margin:0 0 22px}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.chips a{padding:8px 18px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--deep);text-decoration:none;font-weight:500;transition:.2s}
+.chips a:hover{background:var(--rose);color:#fff;transform:translateY(-2px)}
+.scroll{position:absolute;bottom:18px;left:50%;translate:-50% 0;color:var(--muted);font-size:.8rem;animation:bob 1.6s infinite}
+@keyframes bob{50%{translate:-50% 6px}}
+
+/* SECTIONS */
+section{margin-top:70px}
+.k{color:var(--rose);font-weight:600;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase}
+h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:6px 0 22px}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.b{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 8px 24px rgba(177,49,106,.06);transition:transform .25s}
+.b:hover{transform:translateY(-4px) rotate(-.4deg)}
+.b .n{font:600 clamp(2rem,5vw,3.2rem) var(--serif);color:var(--rose);line-height:1}
+.b p{margin:6px 0 0;color:var(--muted);font-size:.92rem}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}
+.big{background:linear-gradient(135deg,var(--rose),var(--deep));color:#fff;border:0}
+.big .n,.big p{color:#fff}
+.quote{font:italic 1.3rem/1.5 var(--serif)}
+@media(max-width:700px){.s2,.s3,.s4{grid-column:span 6}.s2.half{grid-column:span 3}}
+
+/* LENSES */
+.lens-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.lens-tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 20px;border-radius:99px;font:500 1rem var(--sans);cursor:pointer;transition:.2s}
+.lens-tabs button[aria-pressed=true]{background:var(--rose);color:#fff;border-color:var(--rose);box-shadow:0 6px 16px rgba(232,88,141,.35)}
+.lens{display:none;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.lens.on{display:grid;animation:pop .4s}
+@keyframes pop{from{opacity:0;transform:translateY(12px)}}
+.lens div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.lens b{display:block;font:600 1.1rem var(--serif);margin-bottom:4px}
+.lens span{font-size:.92rem;color:var(--muted)}
+.lens i{font-size:1.8rem;font-style:normal;display:block;margin-bottom:6px}
+
+/* JOURNEY */
+.path{position:relative;display:flex;justify-content:space-between;gap:10px;padding:10px 0 0}
+.path::before{content:"";position:absolute;left:6%;right:6%;top:36px;border-top:3px dashed var(--petal)}
+.stop{position:relative;flex:1;background:none;border:0;cursor:pointer;color:var(--ink);font:500 .95rem var(--sans);text-align:center}
+.dot{width:52px;height:52px;border-radius:50%;margin:0 auto 8px;background:var(--card);border:3px solid var(--petal);display:grid;place-items:center;font-size:1.4rem;transition:.25s}
+.stop:hover .dot,.stop[aria-pressed=true] .dot{background:var(--rose);border-color:var(--rose);transform:scale(1.15)}
+.stop small{display:block;color:var(--muted)}
+.stop.next .dot{border-style:dashed}
+.detail{margin-top:20px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rose);border-radius:20px;padding:18px 22px;min-height:70px;font-family:var(--serif);font-size:1.1rem}
+
+/* LANGUAGES */
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.lang{position:relative;height:104px;perspective:600px;cursor:default}
+.lang>div{position:absolute;inset:0;border-radius:20px;display:grid;place-items:center;text-align:center;backface-visibility:hidden;transition:transform .5s;border:1px solid var(--line);background:var(--card)}
+.lang .bk{transform:rotateY(180deg);background:var(--rose);color:#fff;border:0}
+.lang:hover .fr,.lang:focus .fr{transform:rotateY(-180deg)}
+.lang:hover .bk,.lang:focus .bk{transform:rotateY(0)}
+.lang .fr b{font:600 1.7rem var(--serif);display:block}
+.lang .fr small,.lang .bk small{color:var(--muted)}
+.lang .bk small{color:#fff;opacity:.85}
+
+/* CTA */
+.cta{text-align:center;background:var(--blush);border-radius:32px;padding:44px 22px}
+.cta a{display:inline-block;margin-top:14px;padding:12px 26px;border-radius:99px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600}
+[data-theme=dark] .cta a,[data-theme=dark] .chips a:hover,[data-theme=dark] .lens-tabs button[aria-pressed=true]{color:#2a1018}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.nav{position:sticky;top:0;z-index:10;display:flex;gap:6px;overflow-x:auto;padding:12px 0;background:linear-gradient(var(--bg) 80%,transparent);scrollbar-width:none;margin-top:10px}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:8px 15px;border-radius:99px;color:var(--muted);text-decoration:none;font-weight:500;font-size:.92rem;transition:.2s}
+.nav a:hover{background:var(--blush);color:var(--deep)}.nav a.on{background:var(--rose);color:#fff;box-shadow:0 6px 16px rgba(232,88,141,.3)}
+[data-theme=dark] .nav a.on{color:#2a1018}
+.tl{position:relative;padding-left:26px;border-left:3px dashed var(--petal);margin-left:8px}
+.item{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 24px;margin-bottom:14px;box-shadow:0 8px 24px rgba(177,49,106,.06);transition:transform .25s}
+.item:hover{transform:translateX(4px)}
+.tl .item::before{content:"";position:absolute;left:-38px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--rose);border:3px solid var(--bg)}
+.hd{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.item h3{font-size:1.15rem}.d{color:var(--deep);font-weight:500;font-size:.88rem}
+.item .s{color:var(--muted);font:italic .98rem var(--serif);margin:2px 0 6px}
+.item ul{margin:6px 0 0;padding-left:18px}.item li{margin:4px 0}.item li::marker{color:var(--rose)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{background:var(--blush);color:var(--deep);border-radius:99px;padding:3px 11px;font-size:.8rem;font-weight:500}
+.badge{background:var(--deep);color:#fff;border-radius:99px;padding:2px 10px;font:600 .75rem var(--sans);margin-left:6px;vertical-align:middle}
+[data-theme=dark] .badge,[data-theme=dark] .btn{color:#2a1018}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.g .item{margin:0}
+details.item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+details.item summary::-webkit-details-marker{display:none}
+details.item summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;background:var(--blush);color:var(--deep);display:grid;place-items:center;font-size:1.3rem}
+details.item[open] summary::after{content:"−";background:var(--rose);color:#fff}
+.btn{display:inline-block;margin:10px 8px 0 0;padding:5px 14px;border-radius:99px;background:var(--deep);color:#fff;font-size:.82rem;font-weight:600;text-decoration:none}
+.btn:hover{background:var(--rose)}
+.pod{text-decoration:none;color:var(--ink);display:block}
+.pod .cv{aspect-ratio:16/10;border-radius:16px;margin:-6px -10px 12px;background:linear-gradient(135deg,var(--petal),var(--rose));display:grid;place-items:center;font-size:3rem;overflow:hidden}
+.pod .cv{position:relative}.pod .cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.pod small{color:var(--deep);font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:.75rem}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.fl button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 16px;border-radius:99px;font:500 .92rem var(--sans);cursor:pointer}
+.fl button.on{background:var(--rose);color:#fff;border-color:var(--rose)}
+[data-theme=dark] .fl button.on{color:#2a1018}
+.qb{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--rose);border-radius:24px;padding:30px 32px;min-height:170px}
+.qb p{font:1.5rem/1.45 var(--serif);margin:0 0 10px}.qb cite{color:var(--deep);font-weight:600;font-style:normal}.qb small{display:block;color:var(--muted)}
+.qn{margin-top:12px;border:0;background:var(--blush);color:var(--deep);padding:8px 18px;border-radius:99px;font:600 .9rem var(--sans);cursor:pointer}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .6s,transform .6s}.rv.in{opacity:1;transform:none}
 </style>
-  
 </head>
 <body>
+<button class="theme" id="theme" aria-label="Toggle dark mode">🌙</button>
 <div class="shell">
-  <div class="ctrl">
-  <button id="theme" aria-label="Dark mode">🌙</button>
-</div>
+
 <header class="hero">
-  <div class="avatar">
-    <img src="Formal-Photo-ASHRI-Mirna.jpg" alt="Mirna Ashri">
-  </div>
-  <div>
-    <h1>Mirna Ashri</h1>
-    <p class="role">Erasmus Mundus M.Sc. student in Chemoinformatics+</p>
-    <p class="where">NOVA University Lisbon &amp; University of Strasbourg</p>
+  <canvas id="mol" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="avatar"><img src="Formal-Photo-ASHRI-Mirna.jpg" alt="Mirna Ashri" onerror="this.remove();this.parentNode.textContent='M'"></div>
+    <h1>Hi, I'm <em>Mirna</em></h1>
+    <p class="typed">I <span id="typed"></span></p>
+    <p class="sub">Erasmus Mundus Chemoinformatics+ · NOVA Lisbon &amp; Strasbourg</p>
     <div class="chips">
       <a href="mailto:mirnamernanni@gmail.com">Email</a>
       <a href="https://www.linkedin.com/in/mirna-ashri/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/Mirna-ASHRI" target="_blank" rel="noopener">GitHub</a>
-      <a href="CV.pdf">CV (PDF)</a>
+      <a href="CV.pdf">CV</a>
     </div>
   </div>
+  <div class="scroll">move your cursor, then scroll ↓</div>
 </header>
+<nav class="nav" id="nav"></nav>
 
-<div class="tabwrap">
-  <button class="arrow" id="tabPrev" aria-label="Previous tabs"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-  <nav class="tabs" role="tablist" aria-label="Sections"></nav>
-  <button class="arrow" id="tabNext" aria-label="Next tabs"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
-</div>
-
-<main>
-
-<section class="panel" id="about" data-title="About">
-  <h2>About</h2>
-  <div class="academic">
-    <p class="lead">Multicultural environments are my oxygen, multilingualism is my native language, and continuous learning is my source of nutrition. I am a hyperpolyglot who speaks nine languages, from my native Arabic to English, French and German at an advanced level, and I have been shaped by every place and culture those languages opened up to me.</p>
-    <p class="lead">That path took me from studying pharmaceutical sciences in Egypt to a joint master’s across Lisbon and Strasbourg, with a thesis planned in Münster.</p>
-    <p class="lead">My curiosity is broad but connected. I am deeply interested in science, coding, chemistry, neuroscience, bioinformatics and pharmaceutical drug development. What draws me to these fields is the places where they overlap, such as quantum chemistry, laboratory work and a well-written Python script all helping to answer the same question.</p>
-    <p class="lead">Outside the lab, I have worked on many youth projects, from leading international volunteer teams in European associations to organising events and hosting podcasts. These experiences taught me to collaborate across countries and time zones and to explain science to people who did not expect to find it interesting. I bring the same mix of curiosity, teamwork and openness to everything I do.</p>
-  </div>
-
-  <h2 class="sec">Academic Summary</h2>
-  <div class="academic">
-    <p class="lead">I am an Erasmus Mundus Joint Master’s student in Chemoinformatics+ at NOVA University Lisbon and the University of Strasbourg, specialising in organic chemistry. I hold a BSc in Pharmaceutical Sciences from Mansoura University (GPA 3.96/4.00, ranked 7th among 850 students), and my training combines quantum chemistry, DFT calculations and physical organic chemistry with applied machine learning.</p>
-    <p class="lead">My research centres on QSAR/QSPR modelling and the question of how molecular representation shapes what a model can learn. At LAQV-REQUIMTE (NOVA FCT) I develop machine-learning models for molecular activity, compare descriptors and fingerprints, analyse chemical space, and use validation and applicability-domain analysis to establish where predictions can be trusted. I complement this with virtual screening, molecular docking and reproducible Python/RDKit workflows. In parallel, I synthesised and characterised pharmaceutical ionic liquids (NMR, ATR-FTIR, DSC), which grounds my computational work in measurable physicochemical behaviour.</p>
-    <p class="lead">I have applied these skills in independent projects, including a solubility-prediction study on roughly 9,980 compounds, presented as a poster at the 2026 Strasbourg Summer School on Chemoinformatics, and in Kaggle competitions on photostability and mass-spectra-based structure prediction. I also work as a teaching and research assistant in analytical chemistry at Mansoura University and have led international volunteer teams in European associations. My master’s thesis on computational fragment screening is planned at the University of Münster, and I aim to pursue a PhD in data-efficient machine learning and DFT for the design of sustainable catalytic materials.</p>
-  </div>
-
-  <h2 class="sec">At a Glance</h2>
-  <div class="grid stats">
-    <div class="card"><div class="stat">3.96/4.00</div>BSc GPA</div>
-    <div class="card"><div class="stat">7th / 850</div>class rank, Pharmaceutical Sciences</div>
-    <div class="card"><div class="stat">9</div>languages, from native Arabic to HSK1 Mandarin</div>
-    <div class="card"><div class="stat">5</div>computational projects</div>
-    <div class="card"><div class="stat">2</div>research internships at LAQV-REQUIMTE</div>
-    <div class="card"><div class="stat">~9,980</div>compounds in my solubility-prediction project</div>
-    <div class="card"><div class="stat">8</div>Rhine sampling sites analysed by LC-HRMS/MS</div>
-    <div class="card"><div class="stat">29</div>suspect compounds screened in RhineScan</div>
-    <div class="card"><div class="stat">21</div>features with significant downstream trends</div>
-    <div class="card"><div class="stat">~150</div>molecular features modelled in a Kaggle challenge</div>
-    <div class="card"><div class="stat">3</div>podcast shows</div>
-    <div class="card"><div class="stat">6</div>volunteering and leadership roles</div>
-<div class="card"><div class="stat">€80,000+</div>raised through fundraising and grant management</div>
-<div class="card"><div class="stat">200+</div>potential stakeholders engaged as partners</div>
+<section id="about" data-t="About">
+  <div class="k">At a glance</div><h2>Numbers that tell the story</h2>
+  <div class="bento">
+    <div class="b s2 big"><div class="n" data-n="9">0</div><p>languages, from native Arabic to HSK1 Mandarin</p></div>
+    <div class="b s2"><div class="n"><span data-n="3.96" data-d="2">0</span></div><p>BSc GPA, ranked 7th of 850</p></div>
+    <div class="b s2"><div class="n">~<span data-n="9980">0</span></div><p>compounds in my solubility-prediction model</p></div>
+    <div class="b s3"><div class="quote">“Quantum chemistry, a wet lab and a well-written Python script, all asking the same question.”</div></div>
+    <div class="b s3 half"><div class="n">€<span data-n="80">0</span>k+</div><p>raised through fundraising &amp; grant management</p></div>
+    <div class="b s2 half"><div class="n" data-n="29">0</div><p>suspect compounds screened in RhineScan</p></div>
+    <div class="b s2 half"><div class="n" data-n="21">0</div><p>Rhine features with significant downstream trends</p></div>
+    <div class="b s2"><div class="n" data-n="3">0</div><p>podcast shows hosted or joined</p></div>
   </div>
 </section>
 
-<section class="panel" id="education" data-title="Education">
-  <h2>Education &amp; Fellowships</h2>
-
-  <div class="card">
-    <div class="head"><h3>Master's in Chemoinformatics</h3><span class="date">Sep 2026 – Present</span></div>
-    <p class="sub">Erasmus Mundus Chemoinformatics+ Joint Master's (M2) · Université de Strasbourg · Strasbourg, France</p>
-    <ul><li>Erasmus Mundus Joint Master Scholarship.</li></ul>
-    <p class="sub" style="margin:12px 0 4px">Relevant coursework</p>
-    <div class="tags"><span class="tag">Advanced Quantum Chemistry</span><span class="tag">Chemoinformatics</span><span class="tag">Molecular Dynamics</span><span class="tag">Data Mining</span><span class="tag">Drug Discovery</span><span class="tag">Structural Biology and modelling</span><span class="tag">Structure-Based Computer-Aided Drug Design</span></div>
-    <div class="tags"><span class="tag">EQF Level 7</span><a class="tag" href="https://www.unistra.fr/fr" target="_blank" rel="noopener">Website ↗</a></div>
+<section>
+  <div class="k">Three lenses</div><h2>Pick how you want to meet me</h2>
+  <div class="lens-tabs" id="tabs">
+    <button aria-pressed="true" data-l="0">🧪 In the lab</button>
+    <button aria-pressed="false" data-l="1">💻 On the keyboard</button>
+    <button aria-pressed="false" data-l="2">🌍 With people</button>
   </div>
-
-  <div class="card">
-    <div class="head"><h3>Master's in Bioorganic Chemistry</h3><span class="date">Sep 2025 – Jul 2026</span></div>
-    <p class="sub">Erasmus Mundus Chemoinformatics+ Joint Master's (M1) · NOVA School of Science and Technology (NOVA FCT) · Lisbon, Portugal</p>
-    <ul>
-      <li>Interdisciplinary training in Chemoinformatics, Computational Chemistry, Molecular Modelling, Quantum Chemistry, Machine Learning and Molecular Design.</li>
-      <li>Erasmus Mundus Joint Master Scholarship.</li>
-    </ul>
-    <p class="sub" style="margin:12px 0 4px">Relevant coursework</p>
-    <div class="tags"><span class="tag">Analytical Bio-organic Chemistry</span><span class="tag">Advanced Programming</span><span class="tag">Medicinal Chemistry</span><span class="tag">Physical Organic Chemistry</span><span class="tag">Asymmetric Organic Chemistry</span><span class="tag">Quantum Chemistry</span><span class="tag">Computational Chemistry</span><span class="tag">Structural Bioorganic Chemistry</span><span class="tag">Applied Organic Synthesis</span></div>
-    <div class="tags" style="margin-top:12px"><span class="tag">EQF Level 7</span><a class="tag" href="https://www.fct.unl.pt/en" target="_blank" rel="noopener">Website ↗</a></div>
-  </div>
-
-  <div class="card">
-    <div class="head"><h3>BSc in Pharmaceutical Sciences</h3><span class="date">Aug 2018 – Jul 2023</span></div>
-    <p class="sub">Mansoura University · Mansoura, Egypt</p>
-    <ul>
-      <li>Full tuition waiver during the final three years.</li>
-      <li>Training in pharmaceutical chemistry, microbiology, immunology, biochemistry, molecular biology, pharmacology, analytical chemistry, drug-related molecular characterisation and biomedical sciences.</li>
-    </ul>
-    <div class="tags" style="margin-top:12px"><span class="tag">Field: Pharmacy</span><span class="tag">Final grade: 3.96</span><span class="tag">146 credits</span><span class="tag">Ranked 7th of 850</span><a class="tag" href="https://www.mans.edu.eg/en" target="_blank" rel="noopener">Website ↗</a></div>
-  </div>
-
-  <div class="card">
-    <div class="head"><h3>Digital Transformation Course</h3><span class="date">Oct 2021</span></div>
-    <p class="sub">Instituto Tecnológico de Canarias · Remote, Spain</p>
-    <ul>
-      <li>Scholarship from La Fundación Mujeres por África, with an introduction to Digital Transformation and related fields such as Machine Learning and the Internet of Things.</li>
-    </ul>
-    <div class="tags" style="margin-top:12px"><span class="tag">Field: Information and Communication Technologies</span><span class="tag">Final grade: Excellent</span><a class="tag" href="https://www.itccanarias.org/web/es/" target="_blank" rel="noopener">Website ↗</a></div>
-  </div>
+  <div class="lens on"><div><i>⚗️</i><b>Synthesis</b><span>Solifenacin intermediate in 5 steps</span></div><div><i>🔬</i><b>Characterisation</b><span>NMR, ATR-FTIR, DSC, GC-MS, MALDI</span></div><div><i>💊</i><b>Ionic liquids</b><span>Boosting poorly soluble drugs</span></div></div>
+  <div class="lens"><div><i>🧬</i><b>QSAR / QSPR</b><span>How representation shapes what a model learns</span></div><div><i>🎯</i><b>Screening</b><span>Docking &amp; virtual screening</span></div><div><i>🤖</i><b>AI agents</b><span>MolCurator, built in a 48-hour hackathon</span></div></div>
+  <div class="lens"><div><i>🎙️</i><b>Podcasts</b><span>Interviews with MEPs</span></div><div><i>🤝</i><b>Leadership</b><span>VP of BETA Europe, 200+ partners engaged</span></div><div><i>🍎</i><b>Teaching</b><span>Analytical chemistry, English, French</span></div></div>
 </section>
 
-<section class="panel" id="research" data-title="Research">
-  <h2>Research Experience</h2>
-  <div class="card">
-    <div class="head"><h3>Research Intern, Computer-Aided Drug Design (CADD)</h3><span class="date">May 2026 – Present</span></div>
-    <p class="sub">LAQV-REQUIMTE, NOVA FCT</p>
-    <ul>
-      <li>Develop QSAR and machine-learning models to predict molecular activity within a computer-aided molecular design project.</li>
-      <li>Compare molecular descriptors, fingerprints and representations, and analyse chemical space to understand how representation shapes what a model can learn.</li>
-      <li>Assess model reliability through validation and applicability-domain analysis, identifying where predictions can and cannot be trusted.</li>
-      <li>Run virtual screening and molecular docking to study molecular interactions and prioritise candidate compounds.</li>
-      <li>Build reproducible Python/RDKit workflows for data preparation, modelling, validation and analysis.</li>
-    </ul>
-     <a class="doc" href="ri1.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="ri1.jpg" alt="ri1" onerror="this.style.display='none'"></span>Photos ↗</a>
+<section>
+  <div class="k">The journey</div><h2>Four cities, one direction</h2>
+  <div class="path" id="path">
+    <button class="stop" aria-pressed="true" data-t="Pharmaceutical Sciences at Mansoura. GPA 3.96, ranked 7th of 850, and a teaching and research role in analytical chemistry that continues today."><div class="dot">🏛️</div>Mansoura<small>2018–23</small></button>
+    <button class="stop" aria-pressed="false" data-t="Master's year one at NOVA FCT. Quantum chemistry, organic synthesis, mass spectrometry, and two research internships at LAQV-REQUIMTE."><div class="dot">🌊</div>Lisbon<small>2025–26</small></button>
+    <button class="stop" aria-pressed="false" data-t="Year two at the University of Strasbourg. Molecular dynamics, structure-based drug design, data mining."><div class="dot">🥨</div>Strasbourg<small>2026–27</small></button>
+    <button class="stop next" aria-pressed="false" data-t="Planned thesis on computational fragment screening for affinity mass spectrometry. After that, a PhD on data-efficient ML and DFT for sustainable catalysts."><div class="dot">🚀</div>Münster<small>2027 · planned</small></button>
   </div>
-  <div class="card">
-    <div class="head"><h3>Research Intern, Pharmaceutical Ionic Liquids</h3><span class="date">Jun 2026 – Jul 2026</span></div>
-    <p class="sub">LAQV-REQUIMTE, NOVA FCT</p>
-    <ul>
-      <li>Synthesised and characterised pharmaceutical ionic liquids based on ammonium/morpholinium cations and carboxylate/amino-acid anions.</li>
-      <li>Applied NMR, ATR-FTIR and DSC to characterise molecular structure and physicochemical properties.</li>
-      <li>Investigated molecular systems designed to modify the solubility and transport behaviour of poorly water-soluble compounds.</li>
-      <li>Connected experimental characterisation with molecular structure and physicochemical behaviour.</li>
-    </ul>
-    <a class="doc" href="ri2.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="ri2.jpg" alt="ri2" onerror="this.style.display='none'"></span>Photos ↗</a>
-    <a class="doc" href="ri22.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="ri22.jpg" alt="ri22" onerror="this.style.display='none'"></span>Photos ↗</a>
-  </div>
-  <div class="card">
-    <div class="head"><h3>Master's Thesis: Computational Fragment Screening <span class="badge">Planned</span></h3><span class="date">Jan 2027 – Jun 2027</span></div>
-    <p class="sub">University of Münster, Germany</p>
-    <ul>
-      <li>Computational and analytical investigation of a fragment library developed for affinity-mass-spectrometry applications.</li>
-      <li>Planned work includes screening molecular fragments and analysing their interactions with target systems.</li>
-      <li>The direction combines analytical chemistry, molecular structure analysis, computational screening and mechanistic interpretation.</li>
-    </ul>
-  </div>
+  <div class="detail" id="detail"></div>
 </section>
 
-  <section class="panel" id="lab" data-title="Laboratory training">
-  <h2>Laboratory Training</h2>
-  <p class="hint">Practical training from my Master’s in Bioorganic Chemistry at NOVA FCT, covering organic synthesis, chromatography and mass spectrometry.</p>
-
-  <div class="card">
-    <div class="head"><h3>Applied Organic Synthesis Laboratory</h3><span class="date">Mar – Apr 2026</span></div>
-    <p class="sub">Master’s in Bioorganic Chemistry · NOVA School of Science and Technology (NOVA FCT)</p>
-    <ul>
-      <li>Synthesised 1-phenyl-1,2,3,4-tetrahydroisoquinoline, a key intermediate of the antimuscarinic drug solifenacin, over five steps: N-acylation, Bischler–Napieralski cyclisation (P₂O₅/POCl₃, reflux with an HCl gas trap), NaBH₄ imine reduction, resolution with L-(+)-tartaric acid and TCCA oxidation of the (S)-enantiomer.</li>
-      <li>Monitored reactions by TLC and isolated products by extraction, pH adjustment, drying, rotary evaporation and crystallisation.</li>
-      <li>Characterised intermediates and products by ¹H NMR, IR, melting point and polarimetry, and compared the data with literature values.</li>
-      <li>Documented the work in a final report written in scientific journal format.</li>
-    </ul>
-    <div class="tags"><span class="tag">Multi-step synthesis</span><span class="tag">Chiral resolution</span><span class="tag">Bischler–Napieralski</span><span class="tag">TLC</span><span class="tag">¹H NMR</span><span class="tag">IR</span><span class="tag">Polarimetry</span></div>
-  </div>
-
-  <div class="card">
-    <div class="head"><h3>Asymmetric Organic Chemistry I Laboratory</h3><span class="date">2025 – 2026</span></div>
-    <p class="sub">Master’s in Bioorganic Chemistry · NOVA School of Science and Technology (NOVA FCT)</p>
-    <ul>
-      <li>Reduced benzoin and its acetate and benzoate esters with NaBH₄, evaluated chemo- and diastereoselectivity, and rationalised the outcomes with the Felkin–Anh model.</li>
-      <li>Prepared the esters (Ac₂O/AcOH/H₂SO₄ and benzoyl chloride/pyridine) and protected a 1,2-diol as an acetonide (FeCl₃, acetone, reflux).</li>
-      <li>Synthesised a cis-2,6-diarylpiperidin-4-one by an L-proline-catalysed (20 mol%) three-component reaction, purified by acid/base extraction and silica gel column chromatography.</li>
-      <li>Assigned relative stereochemistry by ¹H NMR and confirmed products by IR and melting point.</li>
-    </ul>
-    <div class="tags"><span class="tag">Organocatalysis</span><span class="tag">Stereoselective reduction</span><span class="tag">Protecting groups</span><span class="tag">Column chromatography</span><span class="tag">Recrystallisation</span><span class="tag">¹H NMR</span><span class="tag">IR</span></div>
-  </div>
-
-  <div class="card">
-    <div class="head"><h3>Bioorganic Analytic Laboratory</h3><span class="date">2025 – 2026</span></div>
-    <p class="sub">Master’s in Bioorganic Chemistry · NOVA School of Science and Technology (NOVA FCT)</p>
-    <ul>
-      <li>Assessed capillary GC column quality with the Grob test, determining film thickness, separation number and acid/base and hydrogen-bonding activity, and calculated theoretical plate numbers and plate height.</li>
-      <li>Analysed perfume volatiles by HS-SPME-GC-MS (DVB/PDMS fibre, electron ionisation at 70 eV), identifying compounds by NIST/Wiley library matching and Kovats retention indices from an n-alkane ladder.</li>
-      <li>Carried out LC-ESI-MS/MS analysis of emerging pollutants and xenobiotics.</li>
-    </ul>
-    <div class="tags"><span class="tag">GC</span><span class="tag">GC-MS</span><span class="tag">HS-SPME</span><span class="tag">LC-ESI-MS/MS</span><span class="tag">Kovats indices</span><span class="tag">Column evaluation</span></div>
-    <p class="sub" style="margin-top:10px">Related coursework: flavour and fragrance chemistry, including isolation, identification and reconstitution.</p>
-  </div>
-
-  <div class="card">
-    <div class="head"><h3>Biomolecular Mass Spectrometry Laboratory</h3><span class="date">2025 – 2026</span></div>
-    <p class="sub">Master’s in Bioorganic Chemistry · NOVA School of Science and Technology (NOVA FCT)</p>
-    <ul>
-      <li>Determined intact protein mass by MALDI-TOF (CHCA/DHB matrices), nanoLC-ESI-QqTOF and direct-infusion ESI-QqTOF.</li>
-      <li>Prepared protein digests for bottom-up proteomics (DTT reduction, iodoacetamide alkylation, overnight trypsin digestion) and desalted peptides on C18 StageTips.</li>
-      <li>Analysed nanoLC-MS/MS data for protein identification and characterisation of post-translational modifications.</li>
-    </ul>
-    <div class="tags"><span class="tag">MALDI-TOF</span><span class="tag">ESI-QqTOF</span><span class="tag">nanoLC-MS/MS</span><span class="tag">Proteomics</span><span class="tag">Tryptic digestion</span><span class="tag">StageTips</span></div>
-  </div>
-</section>
-
-<section class="panel" id="interests" data-title="Research interests">
-  <h2>Research Interests</h2>
-  <div class="grid">
-    <div class="card"><h3>Computational drug discovery &amp; CADD</h3><p class="sub">Docking, virtual screening, structure-based design</p>Applying computer-aided drug design to identify and optimise bioactive compounds, including candidates for neurological diseases.</div>
-    <div class="card"><h3>Environmental cheminformatics</h3><p class="sub">Contaminants, fate, toxicity prediction</p>Applying predictive modelling to characterise the occurrence, fate and toxicity of environmental contaminants and their transformation products.</div>
-    <div class="card"><h3>Analytical chemistry &amp; mass spectrometry</h3><p class="sub">Non-targeted analysis, compound identification</p>Combining analytical measurements with computational tools to detect, annotate and identify compounds in complex samples.</div>
-    <div class="card"><h3>Metabolomics &amp; multi-omics</h3><p class="sub">Metabolomics, proteomics, systems-level data</p>Integrating omics data with statistical and machine learning methods to uncover molecular signatures and biological mechanisms.</div><div class="card"><h3>AI &amp; machine learning for molecular design</h3><p class="sub">QSAR/QSPR, representations, interpretability</p>Developing interpretable and physics-informed predictive models that combine chemical knowledge with experimental data.</div>
-    <div class="card"><h3>Medicinal chemistry &amp; neuropharmacology</h3><p class="sub">Structure–activity relationships, optimisation</p>Relating molecular properties to biological activity to guide the rational design of therapeutics for neurological disease.</div>
-    <div class="card"><h3>Cheminformatics &amp; molecular modelling</h3><p class="sub">Descriptors, fingerprints, computational methods</p>Integrating chemical descriptors, molecular fingerprints and computational methods to investigate molecular behaviour.</div>
-    
-    <div class="card"><h3>Quantum chemistry &amp; computational catalysis</h3><p class="sub">Reactivity, binding, activity and selectivity</p>Using electronic-structure calculations and molecular simulation to understand the atomic-scale origins of reactivity, binding and catalytic performance.</div>
-    <div class="card"><h3>Machine learning for materials &amp; catalysis</h3><p class="sub">Interatomic potentials, transfer learning, CO₂ hydrogenation</p>Applying data-efficient machine learning and transfer learning to oxide–metal interfaces, reducing DFT data requirements while preserving physical accuracy.</div>
-  </div>
-</section>
-  
-<section class="panel" id="projects" data-title="Projects">
-  <h2>Projects</h2>
-  <p class="hint">Click a project to see the details.</p>
-
-  <details class="proj">
-    <summary>
-      <div class="ptop">
-        <h3>Prioritised Non-Target Screening as an Early-Warning Proxy (RhineScan)</h3>
-        <div class="tags"><span class="tag">Python</span><span class="tag">LC-HRMS/MS</span><span class="tag">pyOpenMS</span><span class="tag">RDKit</span><span class="tag">MassBank</span><span class="tag">matchms</span><span class="tag">Cheminformatics</span><span class="tag">Machine Learning</span><span class="tag">Environmental Analysis</span></div>
-        <a class="gh" href="https://github.com/Mirna-ASHRI/RhineScan" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-    </summary>
-    <div class="body">
-      <ul>
-        <li>Developed an end-to-end prioritised non-target analysis (pNTA) workflow for LC-HRMS/MS data from eight sampling sites along the Rhine, incorporating four laboratory blanks.</li>
-        <li>Implemented feature detection, cross-sample grouping, re-quantification, blank filtering, intensity normalisation, isotope/adduct handling and downstream trend analysis using pyOpenMS and Python.</li>
-        <li>Performed suspect screening of 29 compounds, structure verification with RDKit and PubChem, and spectral matching against MassBank using matchms, with identification confidence assessed according to Schymanski et al. (2014).</li>
-        <li>Developed homologous-series detection, MS/MS fragmentation checks and prioritisation strategies to investigate potential chemical input patterns along the river.</li>
-        <li>Benchmarked machine-learning release detectors against rule-based approaches using simulated chemical release events and group-aware cross-validation.</li>
-        <li>Identified 21 features with significant downstream trends (BH q &lt; 0.05) and investigated spatial signal patterns, including a cluster of features exhibiting a step change at Worms.</li>
-        <li>Designed the workflow as a methodological prototype for environmental chemical surveillance, explicitly evaluating its limitations as a spatial-gradient proxy rather than a validated early-warning system.</li>
-      </ul>
-      <p><strong>Resources:</strong> <a href="https://github.com/Mirna-ASHRI/RhineScan" target="_blank" rel="noopener">GitHub repository</a> | <a href="https://github.com/Mirna-ASHRI/RhineScan#limitations" target="_blank" rel="noopener">Methodological limitations</a></p>
-      <a href="rhinescan-report.jpg" target="_blank" rel="noopener"><img class="rep" src="rhinescan-report.jpg" alt="RhineScan report" onerror="this.style.display='none'"></a>
-    </div>
-  </details>
-
-    <details class="proj">
-    <summary>
-      <div class="ptop">
-        <h3>MolCurator: an AI Agent for Curating Molecular Benchmark Sets <span class="badge">Hackathon</span></h3>
-        <div class="tags"><span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">Claude Haiku 4.5</span><span class="tag">RDKit</span><span class="tag">STONED SELFIES</span><span class="tag">GFN2-xTB</span><span class="tag">ORCA</span><span class="tag">CatBoost</span><span class="tag">FastAPI</span></div>
-        <span class="event">Built at Open Scientific Intelligence (OSI) Hackathon · 20–22 Oct 2026</span><br>
-        <a class="gh" href="https://github.com/varunrishi/molcurator" target="_blank" rel="noopener">GitHub ↗</a>
-        <a class="gh" href="https://lnkd.in/p/epCn2DH7" target="_blank" rel="noopener">LinkedIn post ↗</a>
-      </div>
-      <span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-    </summary>
-    <div class="body">
-      <ul>
-        <li>MolCurator is an AI agent that creates and curates a benchmark set of molecules, starting from a seed molecule with a desired property, such as a HOMO-LUMO gap range or a near-zero S1–T1 gap for candidate TADF emitters.</li>
-        <li>The agent works in rounds: it generates candidates with STONED SELFIES, predicts the target property with GFN2-xTB and a CatBoost model, screens candidates against the target window, validates the most promising ones with ORCA quantum chemistry, and curates the verified molecules with SMILES, 3D structures and multi-level properties.</li>
-        <li>A fast language model (Claude Haiku 4.5) plans each round and decides when to stop, while rule-based fallbacks and fixed budgets keep every run controlled and reproducible.</li>
-        <li>The workflow is orchestrated with LangGraph and includes a web app and an HTTP API for starting and monitoring runs, plus a batch command for property calculations.</li>
-      </ul>
-        <a class="vlink" href="https://lnkd.in/p/e52cFMGS" target="_blank" rel="noopener" aria-label="Watch the MolCurator demo video">
-        <img src="molcuratorvid.jpg" alt="MolCurator demo video" onerror="this.style.display='none'">
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-        <span class="vcap">Watch the demo on LinkedIn ↗</span>
-      </a>
-    </div>
-  </details>
-
-    <details class="proj">
-    <summary>
-      <div class="ptop">
-        <h3>Molecular Data Machine Learning: Kaggle competition (MMLI / UIUC)</h3>
-        <div class="tags"><span class="tag">Python</span><span class="tag">RDKit</span><span class="tag">scikit-learn</span><span class="tag">QSAR</span><span class="tag">Feature selection</span><span class="tag">Symbolic regression</span></div>
-        <a class="gh" href="https://github.com/Mirna-ASHRI/MolecularDataMachineLearningProject" target="_blank" rel="noopener">GitHub ↗</a>
-      </div>
-      <span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-    </summary>
-    <div class="body">
-      <ul>
-        <li>Predicted experimental photostability lifetimes (T80) from ~150 molecular features using Ridge regression and Random Forest.</li>
-        <li>Assessed generalisation with repeated K-fold cross-validation and MSLE; compared full and reduced feature sets (SelectKBest).</li>
-        <li>Investigated feature relevance with correlation analysis, permutation importance, Lasso and symbolic regression to obtain interpretable structure–property relationships.</li>
-      </ul>
-    </div>
-  </details>
-
-  <details class="proj">
-    <summary>
-      <div class="ptop">
-        <h3>Aqueous Solubility Prediction Using Hybrid Molecular Representations</h3>
-        <div class="tags"><span class="tag">Python</span><span class="tag">RDKit</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Random Forest</span><span class="tag">Streamlit</span></div>
-        <!-- <a class="gh" href="https://github.com/Mirna-ASHRI/REPO-NAME" target="_blank" rel="noopener">GitHub ↗</a> -->
-      </div>
-      <span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-    </summary>
-    <div class="body">
-      <ul>
-        <li>Built machine-learning models for aqueous solubility using approximately 9,980 compounds.</li>
-        <li>Combined Morgan fingerprints with physicochemical descriptors to study the effect of molecular representation on prediction.</li>
-        <li>Trained and evaluated Random Forest and XGBoost models and analysed structure–property relationships.</li>
-        <li>Developed a Streamlit app for molecular property prediction from SMILES input.</li>
-        <li>Presented as a poster at the 2026 Strasbourg Summer School on Chemoinformatics.</li>
-      </ul>
-    </div>
-  </details>
-
-  <details class="proj">
-    <summary>
-      <div class="ptop">
-        <h3>Enveda CASMI 2026: Molecule ID from Mass Spectra (Kaggle) <span class="badge">In progress</span></h3>
-        <div class="tags"><span class="tag">Python</span><span class="tag">RDKit</span><span class="tag">LC-MS/MS</span><span class="tag">Machine learning</span><span class="tag">Structure prediction</span></div>
-        <!-- <a class="gh" href="https://github.com/Mirna-ASHRI/REPO-NAME" target="_blank" rel="noopener">GitHub ↗</a> -->
-      </div>
-      <span class="chev"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span>
-    </summary>
-    <div class="body">
-      <ul><li>Machine-learning models for predicting molecular structures from tandem mass spectra.</li></ul>
-    </div>
-  </details>
-</section>
-
-<section class="panel" id="publications" data-title="Publications">
-  <h2>Publications</h2>
-  <div class="card">
-    <h3>Poster presentation</h3>
-    <p class="sub">2026 Strasbourg Summer School on Chemoinformatics</p>
-    <ul><li>Aqueous solubility prediction using hybrid molecular representations.</li></ul>
-  </div>
-  <div class="card">
-    <h3>Manuscripts in preparation <span class="badge">In progress</span></h3>
-    <p class="sub">I am currently working on two manuscripts.</p>
-    <ul><li>Titles and journals will be added once the manuscripts are submitted.</li></ul>
-  </div>
-</section>
-
-<section class="panel" id="work" data-title="Work experience">
-  <h2>Professional and Teaching Experience</h2>
-  <div class="card">
-    <div class="head"><h3>Teaching and Research Assistant of Analytical Chemistry</h3><span class="date">Jan 2025 – Present</span></div>
-    <p class="sub">Faculty of Pharmaceutical Sciences, Mansoura University, Egypt</p>
-    <ul>
-      <li>Contributed to research in pharmaceutical and analytical chemistry, supporting experimental design, data analysis and interpretation of findings.</li>
-      <li>Applied analytical methods for the characterisation of pharmaceutical and biologically relevant compounds.</li>
-      <li>Supported undergraduate teaching and mentoring, fostering interdisciplinary scientific thinking and problem-solving.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <div class="head"><h3>French Instructor</h3><span class="date">Jul 2024 – Jul 2025</span></div>
-    <p class="sub">Coucou de France · Remote, Egypt</p>
-    <ul>
-      <li>Delivered engaging and interactive online French lessons to learners of various proficiency levels, fostering language acquisition through dynamic teaching methods.</li>
-      <li>Developed and adapted instructional materials to suit diverse learning needs, ensuring an immersive and effective language-learning experience.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <div class="head"><h3>IGCSE ESL Teacher</h3><span class="date">Nov 2023 – Feb 2024</span></div>
-    <p class="sub">Mansoura College British International School · Remote, Egypt</p>
-    <ul>
-      <li>Designed and delivered engaging, curriculum-aligned lessons in Environmental Management for IGCSE students, fostering critical thinking and real-world application of concepts.</li>
-      <li>Provided tailored ESL (English as a Second Language) support, enhancing students’ language proficiency and academic success across subjects.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <div class="head"><h3>English Instructor</h3><span class="date">Oct 2023 – Jul 2024</span></div>
-    <p class="sub">Upedia · Remote, Egypt</p>
-    <ul>
-      <li>Created a warm, interactive atmosphere in every virtual class, tailoring my approach to individual learning styles so that each student felt valued and supported.</li>
-      <li>Taught more than 50 students, aged 12 to 65, from a wide range of national and cultural backgrounds.</li>
-    </ul>
-  </div>
-</section>
-
-  <section class="panel" id="volunteering" data-title="Volunteering">
-  <h2>Volunteering, Youth Associations &amp; Leadership</h2>
-  <div class="card">
-    <div class="head"><h3>Vice-President</h3><span class="date">Aug 2024 – Present</span></div>
-    <p class="sub">Bringing Europeans Together Association (BETA Europe) · Remote, Belgium</p>
-    <ul>
-      <li>Oversaw outreach initiatives for marginalised youth, particularly girls and individuals with disabilities, ensuring equitable participation in civic programmes.</li>
-      <li>Coordinated with operational teams to align activities with strategic objectives, building inclusive, high-performing teams across countries.</li>
-    </ul>
-    <a class="doc" href="betaeurope.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="betaeurope.jpg" alt="beta" onerror="this.style.display='none'"></span>Photos ↗</a>
-    <a class="doc" href="beta1.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="beta1.jpg" alt="beta" onerror="this.style.display='none'"></span>Photos ↗</a>
-    <a class="doc" href="beta2.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="beta2.jpg" alt="beta" onerror="this.style.display='none'"></span>Photos ↗</a>
-    <a class="doc" href="beta3.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="beta3.jpg" alt="beta" onerror="this.style.display='none'"></span>Photos ↗</a>
-  </div>
-  <div class="card">
-    <div class="head"><h3>Diversity Coordinator, Ex-Secretary-General and Ex-Partnerships Manager</h3><span class="date">Feb 2022 – Nov 2024</span></div>
-    <p class="sub">Model European Union Strasbourg (MEUS), BETA France · Remote, France</p>
-    <ul>
-      <li>Secured €80,000+ for initiatives through strategic fundraising and grant management.</li>
-      <li>Built strong partnerships with over 200 potential stakeholders, enhancing collaboration.</li>
-      <li>Conducted in-depth research to identify key decision-makers and maintained updated contact databases.</li>
-    </ul>
-    <a class="doc" href="meus1.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="meus1.jpg" alt="meus1" onerror="this.style.display='none'"></span>Photos ↗</a>
-    <a class="doc" href="meus2.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="meus2.jpg" alt="meus2" onerror="this.style.display='none'"></span>Photos ↗</a>
-    <a class="doc" href="meus3.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="meus3.jpg" alt="meus3" onerror="this.style.display='none'"></span>Photos ↗</a>
-  </div>
-  <div class="card">
-    <div class="head"><h3>Content Team Member</h3><span class="date">Mar – Oct 2023</span></div>
-    <p class="sub">MEU Côte d'Azur · Remote, France</p>
-    <ul><li>Created and simplified educational content in French on greenhouse gas emissions, equipping youth participants with the knowledge needed for informed climate debates.</li></ul>
-  </div>
-  <div class="card">
-    <div class="head"><h3>Head of Languages and Translation Office &amp; Cultural-Exchange Office Member</h3><span class="date">Nov 2021 – Aug 2023</span></div>
-    <p class="sub">Mediterranean Youth Foundation · Remote, Egypt</p>
-    <ul>
-      <li>Supported youth-led climate resilience campaigns and intercultural programmes across the Mediterranean.</li>
-      <li>Designed educational materials, training youth on climate justice, equality and psychosocial support.</li>
-    </ul>
-  </div>
-  <div class="card">
-    <div class="head"><h3>Development Officer and Program Coordinator</h3><span class="date">Oct – Nov 2022</span></div>
-    <p class="sub">Intercultural Discussions, Mediterranean Youth Foundation · Remote, Egypt</p>
-    <ul><li>Facilitated planning, implementation and evaluation of virtual climate resilience dialogues, bringing together participants from diverse socioeconomic backgrounds.</li></ul>
-  </div>
-  <div class="card">
-    <div class="head"><h3>Research Fellow</h3><span class="date">Feb – Jun 2024</span></div>
-    <p class="sub">Oath for Sustainability Network, Climate and Health Research Lab · Remote, Africa</p>
-    <ul>
-      <li>Conducted research on the psychosocial effects of climate change on vulnerable populations.</li>
-      <li>Collaborated across diverse teams to co-develop community-informed solutions and policy recommendations.</li>
-    </ul>
-  </div>
-</section>
-
-<section class="panel" id="podcasts" data-title="Podcasts">
-  <h2>Podcasts</h2>
-  <div class="pods">
-    <article class="pod">
-      <a class="cover" href="https://open.spotify.com/episode/3jG3JTbXtDKd1wQ3ToqWbN?si=L9zTcd3zT6KRhjHeZy_DMQ" target="_blank" rel="noopener" aria-label="Play MEUStream Podcast Series">
-        <img src="meustream.jpeg" alt="MEUStream Podcast Series cover" onerror="this.style.display='none'">
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-      </a>
-      <div class="info">
-        <span class="role">Host</span>
-        <h3>MEUStream Podcast Series</h3>
-        <p>Podcasting with Members of the European Parliament. Insights from MEP Tiemo Wölken.</p>
-        <span class="on">Listen on Spotify</span>
-      </div>
-    </article>
-     <article class="pod">
-      <a class="cover" href="https://open.spotify.com/episode/1x5s47LvzkGkUqzA42Gc91?si=bqvQHZNAQjiWtHC4_EcfIw" target="_blank" rel="noopener" aria-label="Play MEUStream with MEP Niklas Nienaß">
-        <img src="meuss.jpeg" alt="MEUStream Podcast Series cover" onerror="this.style.display='none'">
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-      </a>
-      <div class="info">
-        <span class="role">Host</span>
-        <h3>MEUStream Podcast Series</h3>
-        <p>Podcasting with Members of the European Parliament. Insights from MEP Niklas Nienaß.</p>
-        <span class="on">Listen on Spotify</span>
-      </div>
-    </article>
-    <article class="pod">
-      <a class="cover" href="https://www.facebook.com/share/v/1Ffz4fqPKk/" target="_blank" rel="noopener" aria-label="Play Coucou De France">
-        <img src="coucou.jpeg" alt="Coucou De France cover" onerror="this.style.display='none'">
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-      </a>
-      <div class="info">
-        <span class="role">Guest · 19 Sep 2024</span>
-        <h3>Coucou De France</h3>
-        <p>My Journey with the French Language, Episode II.</p>
-        <span class="on">Listen on Facebook</span>
-      </div>
-    </article>
-    <article class="pod">
-      <a class="cover" href="https://podcasts.apple.com/us/podcast/radio-la-voce-di-arda/id1491100986" target="_blank" rel="noopener" aria-label="Play Radio La Voce Di Arda">
-        <img src="voce.jpeg" alt="Radio La Voce Di Arda cover" onerror="this.style.display='none'">
-        <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span>
-      </a>
-      <div class="info">
-        <span class="role">Host · 29 Jul 2022</span>
-        <h3>Radio La Voce Di Arda</h3>
-        <p>Tolkien Course, Episode XIX. Featured on Apple Podcasts.</p>
-        <span class="on">Listen on Apple Podcasts</span>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="panel" id="languages" data-title="Languages">
-  <h2>Languages</h2>
+<section>
+  <div class="k">Nine languages</div><h2>Say hello (hover to flip)</h2>
   <div class="langs">
-    <div class="lang"><b>Arabic</b><span class="tag">Native</span></div>
-    <div class="lang"><b>English</b><span class="tag">Advanced - C1</span></div>
-    <div class="lang"><b>French</b><span class="tag">Advanced - C1</span></div>
-    <div class="lang"><b>German</b><span class="tag">Advanced - C1</span></div>
-    <div class="lang"><b>Spanish</b><span class="tag">Intermediate - B2</span></div>
-    <div class="lang"><b>Italian</b><span class="tag">Intermediate - B2</span></div>
-    <div class="lang"><b>Turkish</b><span class="tag">Basic - A2</span></div>
-    <div class="lang"><b>Portuguese</b><span class="tag">Basic - A2</span></div>
-    <div class="lang"><b>Chinese (Mandarin)</b><span class="tag">Basic - HSK1</span></div>
+    <div class="lang" tabindex="0"><div class="fr"><span><b>مرحبا</b><small>Arabic</small></span></div><div class="bk"><span><b>Native</b><small>Arabic</small></span></div></div>
+    <div class="lang" tabindex="0"><div class="fr"><span><b>Hello</b><small>English</small></span></div><div class="bk"><span><b>C1</b><small>Advanced</small></span></div></div>
+    <div class="lang" tabindex="0"><div class="fr"><span><b>Bonjour</b><small>French</small></span></div><div class="bk"><span><b>C1</b><small>Advanced</small></span></div></div>
+    <div class="lang" tabindex="0"><div class="fr"><span><b>Hallo</b><small>German</small></span></div><div class="bk"><span><b>C1</b><small>Advanced</small></span></div></div>
+    <div class="lang" tabindex="0"><div class="fr"><span><b>Hola</b><small>Spanish</small></span></div><div class="bk"><span><b>B2</b><small>Intermediate</small></span></div></div>
+    <div class="lang" tabindex="0"><div class="fr"><span><b>Ciao</b><small>Italian</small></span></div><div class="bk"><span><b>B2</b><small>Intermediate</small></span></div></div>
+    <div class="lang" tabindex="0"><div class="fr"><span><b>Merhaba</b><small>Turkish</small></span></div><div class="bk"><span><b>A2</b><small>Basic</small></span></div></div>
+    <div class="lang" tabindex="0"><div class="fr"><span><b>Olá</b><small>Portuguese</small></span></div><div class="bk"><span><b>A2</b><small>Basic</small></span></div></div>
+    <div class="lang" tabindex="0"><div class="fr"><span><b>你好</b><small>Mandarin</small></span></div><div class="bk"><span><b>HSK1</b><small>Basic</small></span></div></div>
   </div>
 </section>
 
-<section class="panel" id="software" data-title="Software">
-  <h2>Software Proficiency</h2>
-  <div class="grid">
-    <div class="card"><h3>Computational chemistry software</h3><div class="tags"><span class="tag">ORCA</span><span class="tag">MOPAC</span><span class="tag">AutoDock Vina</span><span class="tag">AMBER</span><span class="tag">GaussView</span><span class="tag">PyMOL</span><span class="tag">Open Babel</span><span class="tag">DataWarrior</span><span class="tag">YASARA</span></div></div>
-    <div class="card"><h3>Computational chemistry and chemoinformatics methods</h3><div class="tags"><span class="tag">DFT</span><span class="tag">Molecular modelling</span><span class="tag">Docking</span><span class="tag">Molecular dynamics</span><span class="tag">QSAR/QSPR</span><span class="tag">Descriptors &amp; fingerprints</span><span class="tag">Molecular similarity</span><span class="tag">Chemical-space analysis</span><span class="tag">Applicability domain</span><span class="tag">Virtual screening</span></div></div>
-    <div class="card"><h3>Programming &amp; data science</h3><div class="tags"><span class="tag">Python</span><span class="tag">RDKit</span><span class="tag">NumPy</span><span class="tag">Pandas</span><span class="tag">SciPy</span><span class="tag">scikit-learn</span><span class="tag">XGBoost</span><span class="tag">Matplotlib</span><span class="tag">Jupyter</span><span class="tag">SQL</span><span class="tag">Bash</span></div></div>
-    <div class="card"><h3>Experimental chemistry</h3><div class="tags"><span class="tag">Multi-step organic synthesis</span><span class="tag">Chiral resolution</span><span class="tag">Reflux &amp; work-up</span><span class="tag">Crystallisation</span><span class="tag">TLC</span><span class="tag">Polarimetry</span><span class="tag">Ionic liquid synthesis &amp; purification</span><span class="tag">NMR</span><span class="tag">ATR-FTIR</span><span class="tag">DSC</span><span class="tag">Spectrofluorimetry</span><span class="tag">Pharmaceutical analysis</span></div><p class="sub" style="margin-top:10px">Coursework knowledge: HRMS, HPLC, X-ray crystallography.</p></div>
-    <div class="card"><h3>Tools &amp; development</h3><div class="tags"><span class="tag">GitHub</span><span class="tag">Linux</span><span class="tag">Conda</span><span class="tag">Streamlit</span></div></div>
-  </div>
-</section>
-<section class="panel" id="conferences" data-title="Conferences">
-  <h2>Conferences &amp; Seminars</h2>
-  <div class="card">
-    <div class="head"><h3>XXXI Symposium on Bioinformatics and Computer-Aided Drug Discovery (BCADD-2026)</h3><span class="date">1 – 21 Oct 2026</span></div>
-    <p class="sub">Online</p>
-    <ul><li>E-Poster Session of the Symposium, featuring 69 posters selected by the international scientific committee.</li></ul>
-    <div class="docs">
-      <a class="doc" href="bcadd-poster.jpeg" target="_blank" rel="noopener"><span class="thumb"><img src="bcadd-poster.jpeg" alt="BCADD-2026 poster" onerror="this.style.display='none'"></span>Poster ↗</a>
-      <a class="doc" href="bcadd-certificate.jpeg" target="_blank" rel="noopener"><span class="thumb"><img src="bcadd-certificate.jpeg" alt="BCADD-2026 certificate" onerror="this.style.display='none'"></span>Certificate ↗</a>
-    </div>
-  </div>
-  <div class="card">
-    <div class="head"><h3>The Strasbourg Summer School in Chemoinformatics (CS3)</h3><span class="date">22 – 26 Jun 2026</span></div>
-    <p class="sub">Strasbourg, France</p>
-    <ul><li>Poster presentation: <i>Aqueous Solubility Prediction Using Hybrid Molecular Representations</i>.</li></ul>
-    <div class="docs">
-      <a class="doc" href="Integrating-Structural-Connectivity-and-Physicochemical-Properties-for-Solubility-Prediction.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="Integrating-Structural-Connectivity-and-Physicochemical-Properties-for-Solubility-Prediction.jpg" alt="CS3 poster" onerror="this.style.display='none'"></span>Poster ↗</a>
-      <a class="doc" href="cs3cert.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="cs3cert.jpg" alt="CS3 certificate" onerror="this.style.display='none'"></span>Certificate ↗</a>
-      <a class="doc" href="cs31.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="cs31.jpg" alt="CS3Pic" onerror="this.style.display='none'"></span>Photos ↗</a>
-      <a class="doc" href="cs32.jpeg" target="_blank" rel="noopener"><span class="thumb"><img src="cs32.jpeg" alt="CS3Pic" onerror="this.style.display='none'"></span>Photos ↗</a>
-      <a class="doc" href="cs33.jpeg" target="_blank" rel="noopener"><span class="thumb"><img src="cs33.jpeg" alt="CS3Pic" onerror="this.style.display='none'"></span>Photos ↗</a>
-      <a class="doc" href="cs34.jpeg" target="_blank" rel="noopener"><span class="thumb"><img src="cs34.jpeg" alt="CS3Pic" onerror="this.style.display='none'"></span>Photos ↗</a>
-    </div>
-  </div>
-  <div class="card">
-    <div class="head"><h3>Seventh Hybrid Scientific Conference of Pharmaceutical Analytical Chemistry</h3><span class="date">Dec 2021</span></div>
-    <p class="sub">Mansoura University, Egypt</p>
-    <div class="docs">
-      <a class="doc" href="pac-certificate.jpeg" target="_blank" rel="noopener"><span class="thumb"><img src="pac-certificate.jpeg" alt="Conference certificate" onerror="this.style.display='none'"></span>Certificate ↗</a>
-    </div>
-  </div>
-</section>
+<div id="app"></div>
+<section class="cta" id="contact"><h2 style="margin-top:0">Let’s talk science</h2><p style="color:var(--muted);margin:0">Open to PhD, internship and collaboration conversations.</p><div class="chips" style="margin-top:16px"><a href="mailto:mirnamernanni@gmail.com">mirnamernanni@gmail.com</a><a href="mailto:m.ashri@campus.fct.unl.pt">m.ashri@campus.fct.unl.pt</a><a href="mailto:mirna.ashri@etu.unistra.fr">mirna.ashri@etu.unistra.fr</a><a href="https://www.linkedin.com/in/mirna-ashri/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Mirna-ASHRI" target="_blank" rel="noopener">GitHub</a><a href="CV.pdf">CV (PDF)</a></div><p style="color:var(--muted);font-size:.9rem;margin:16px 0 0">+351 963 328 733 · +20 1011706022</p></section>
 
-<section class="panel" id="scholarships" data-title="Scholarships">
-  <h2>Scholarships</h2>
-  <div class="card">
-    <div class="head"><h3>Erasmus Mundus Joint Master in Chemoinformatics+</h3><span class="date">Sep 2025 – Present</span></div>
-    <p class="sub">Erasmus Mundus Joint Master Scholarship</p>
-  </div>
-  <div class="card">
-    <div class="head"><h3>UI/UX and Graphic Design</h3><span class="date">Oct 2024</span></div>
-    <p class="sub">Digital Egyptian Pioneers Initiative (DEPI)</p>
-    <a class="doc" href="uxui.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="uxui.jpg" alt="UXUI Certificate" onerror="this.style.display='none'"></span>Certificate ↗</a>
-  </div>
-  <div class="card">
-    <div class="head"><h3>Front-End Software Development</h3><span class="date">Mar 2024 – Jun 2024</span></div>
-    <p class="sub">UN Women, Egyptian Council, and the National Council for Women</p>
-    <a class="doc" href="frontend.jpg" target="_blank" rel="noopener"><span class="thumb"><img src="frontend.jpg" alt="Frontend certificate" onerror="this.style.display='none'"></span>Certificate ↗</a>
-  </div>
-</section>
-  
-<section class="panel" id="awards" data-title="Awards">
-  <h2>Awards &amp; Recognitions</h2>
-  <div class="card">
-    <div class="head"><h3>Ideal Student Competition, All Egyptian Universities</h3><span class="date">2022</span></div>
-    <p class="sub">Third place</p>
-    <div class="docs"><a class="doc" href="ideal-student-certificate.jpeg" target="_blank" rel="noopener"><span class="thumb"><img src="ideal-student-certificate.jpeg" alt="Ideal Student certificate" onerror="this.style.display='none'"></span>Certificate ↗</a></div>
-  </div>
-  <div class="card">
-    <div class="head"><h3>Al-Abakera Families Program Show, Season 2</h3><span class="date">2020</span></div>
-    <p class="sub">First place</p>
-    <div class="docs"><a class="doc" href="abakera-certificate.jpeg" target="_blank" rel="noopener"><span class="thumb"><img src="abakera-certificate.jpeg" alt="Al-Abakera certificate" onerror="this.style.display='none'"></span>Certificate ↗</a></div>
-  </div>
-  <div class="card">
-    <div class="head"><h3>Poster presenter</h3><span class="date">2026</span></div>
-    <p class="sub">Strasbourg Summer School on Chemoinformatics</p>
-    <div class="docs"><a class="doc" href="cs3-poster.jpeg" target="_blank" rel="noopener"><span class="thumb"><img src="cs3-poster.jpeg" alt="CS3 poster" onerror="this.style.display='none'"></span>Poster ↗</a></div>
-  </div>
-</section>
-
-  <section class="panel" id="trainings" data-title="Trainings & Workshops">
-  <h2>Trainings &amp; Workshops</h2>
-  <div class="card">
-    <div class="head"><h3>Sustainable NGOs Academy</h3><span class="date">2025</span></div>
-    <p class="sub">Erasmus+ KA2 Project (Slovenia, Romania, Spain) · 30h online course</p>
-    <ul><li>Covered modules on green competencies, youth engagement in environmental action and sustainable NGO practices, developed within the framework of EU sustainability strategies to empower youth workers and leaders for climate resilience and behavioural change.</li></ul>
-  </div>
-  <div class="card">
-    <div class="head"><h3>Virtual Exchange Program</h3><span class="date">Mar 2025</span></div>
-    <p class="sub">Soliya Connect</p>
-    <ul><li>Participated in a globally recognised intercultural dialogue programme fostering cross-cultural collaboration, empathy and conflict-resolution skills among youth from diverse socio-political contexts.</li></ul>
-  </div>
-  <div class="card">
-    <div class="head"><h3>Women Empowerment in Entrepreneurship</h3><span class="date">20 – 26 Mar 2024</span></div>
-    <p class="sub">American Corner &amp; Aspire Training</p>
-    <ul><li>Practical training focused on empowering women through entrepreneurial thinking, leadership development and social impact strategy.</li></ul>
-  </div>
-</section>
-
-<section class="panel" id="quotes" data-title="Favorite quotes">
-  <h2>Favorite Quotes</h2>
-  <blockquote class="quote"><p>“It is impossible for a man to learn what he thinks he already knows.”</p><cite>Epictetus</cite><small>Commonly attributed; wording varies.</small></blockquote>
-  <blockquote class="quote"><p>“You have power over your mind, not outside events.”</p><cite>Marcus Aurelius</cite><small>Adapted from <i>Meditations</i>.</small></blockquote>
-  <blockquote class="quote"><p lang="de">„Nicht die Dinge selbst beunruhigen die Menschen, sondern ihre Urteile über die Dinge.“</p><cite>Epiktet</cite><small><i>Handbüchlein der Moral</i>, §5 (German rendering).</small></blockquote>
-  <blockquote class="quote"><p lang="la">Vince te ipsum.</p><cite>Conquer yourself.</cite><small>A traditional Latin maxim, not a uniquely Stoic quotation.</small></blockquote>
-  <blockquote class="quote"><p lang="la">Sustine et abstine.</p><cite>Bear and forbear.</cite><small>A maxim associated with Epictetus and Stoic practice.</small></blockquote>
-  <!-- To add a quote, copy one <blockquote> above and edit the text. -->
-</section>
-
-<section class="panel" id="blog" data-title="Blog">
-  <h2>Personal Blog</h2>
-  <div class="empty">Notes on chemoinformatics, DFT, machine learning and life across Lisbon and Strasbourg are on the way.<!-- <br><small>Add a post by copying a <code>.card</code> block here, or link a Markdown/Jekyll blog.</small>--> </div>
-</section>
-
-<section class="panel" id="contact" data-title="Contact">
-  <h2>Contact</h2>
-  <div class="grid">
-    <div class="card"><h3>Email</h3><p><a href="mailto:mirnamernanni@gmail.com">mirnamernanni@gmail.com</a><br><a href="mailto:m.ashri@campus.fct.unl.pt">m.ashri@campus.fct.unl.pt</a><br><a href="mailto:mirna.ashri@etu.unistra.fr">mirna.ashri@etu.unistra.fr</a></p></div>
-    <div class="card"><h3>Elsewhere</h3><p><a href="https://www.linkedin.com/in/mirna-ashri/" target="_blank" rel="noopener">LinkedIn</a><br><a href="https://github.com/Mirna-ASHRI" target="_blank" rel="noopener">GitHub</a><br><a href="cv.pdf">Download CV (PDF)</a></p></div>
-    <div class="card"><h3>Phone</h3><p>+351 963 328 733</p><p>+20 1011706022</p></div>
-  </div>
-</section>
-
-</main>
-<footer>© <span id="yr"></span> Mirna Ashri</footer>
 </div>
 
 <script>
-const panels=[...document.querySelectorAll('.panel')], nav=document.querySelector('.tabs');
-panels.forEach(p=>{
-  const b=document.createElement('button');
-  b.className='tab';b.role='tab';b.textContent=p.dataset.title;b.dataset.id=p.id;
-  b.onclick=()=>show(p.id);nav.appendChild(b);
-});
-function show(id){
-  if(!document.getElementById(id))id='about';
-  panels.forEach(p=>p.classList.toggle('on',p.id===id));
-  nav.querySelectorAll('.tab').forEach(b=>{
-    const on=b.dataset.id===id;b.setAttribute('aria-selected',on);
-    if(on)b.scrollIntoView({block:'nearest',inline:'center'});
-  });
-  history.replaceState(null,'','#'+id);
-}
-show(location.hash.slice(1)||'about');
-document.getElementById('yr').textContent=new Date().getFullYear();
+// theme
+const root=document.documentElement,tb=document.getElementById('theme');
+function setT(t){root.dataset.theme=t;tb.textContent=t==='dark'?'☀️':'🌙';try{localStorage.setItem('theme',t)}catch(e){}}
+let t0='light';try{t0=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch(e){}
+setT(t0);tb.onclick=()=>setT(root.dataset.theme==='dark'?'light':'dark');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-// tab arrows
-const prev=document.getElementById('tabPrev'), next=document.getElementById('tabNext');
-const step=()=>Math.max(200,nav.clientWidth*.6);
-prev.onclick=()=>nav.scrollBy({left:-step(),behavior:'smooth'});
-next.onclick=()=>nav.scrollBy({left:step(),behavior:'smooth'});
-function arrows(){prev.disabled=nav.scrollLeft<=2;next.disabled=nav.scrollLeft+nav.clientWidth>=nav.scrollWidth-2}
-nav.addEventListener('scroll',arrows);addEventListener('resize',arrows);arrows();
-  
-// bubbles that fizz behind the test-tube cursor
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
-  let last=0;
-  addEventListener('mousemove',e=>{
-    const t=Date.now();if(t-last<70)return;last=t;
-    const s=5+Math.random()*9,b=document.createElement('span');
-    b.className='bubble';
-    b.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX+Math.random()*10-2}px;top:${e.clientY+Math.random()*10+8}px`;
-    document.body.appendChild(b);setTimeout(()=>b.remove(),1000);
-  });
-}
+// typed roles
+const words=['predict molecular properties.','synthesise drug intermediates.','speak nine languages.','host podcasts with MEPs.','screen fragments in silico.'];
+const el=document.getElementById('typed');let w=0,c=0,del=false;
+function type(){const s=words[w];
+  if(calm){el.textContent=s;w=(w+1)%words.length;return setTimeout(type,2600)}
+  el.textContent=s.slice(0,c);
+  if(!del&&c===s.length){del=true;return setTimeout(type,1500)}
+  if(del&&c===0){del=false;w=(w+1)%words.length}
+  c+=del?-1:1;setTimeout(type,del?28:65)}
+type();
+
+// molecule network
+const cv=document.getElementById('mol'),cx=cv.getContext('2d');let W,H,pts=[],m={x:-999,y:-999};
+function size(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight;
+  pts=Array.from({length:Math.min(70,W/14|0)},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,r:2+Math.random()*3}))}
+size();addEventListener('resize',size);
+cv.parentElement.addEventListener('mousemove',e=>{const r=cv.getBoundingClientRect();m.x=e.clientX-r.left;m.y=e.clientY-r.top});
+function frame(){
+  const cs=getComputedStyle(root),col=cs.getPropertyValue('--rose').trim();
+  cx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);
+    if(d<120){p.vx+=dx/d*.05;p.vy+=dy/d*.05}
+    p.vx*=.99;p.vy*=.99;
+    if(!calm){p.x+=p.vx;p.y+=p.vy}
+    if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1});
+  cx.strokeStyle=col;cx.fillStyle=col;
+  for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){
+    const d=Math.hypot(pts[i].x-pts[j].x,pts[i].y-pts[j].y);
+    if(d<110){cx.globalAlpha=(1-d/110)*.45;cx.lineWidth=1.5;cx.beginPath();cx.moveTo(pts[i].x,pts[i].y);cx.lineTo(pts[j].x,pts[j].y);cx.stroke()}}
+    cx.globalAlpha=.6;cx.beginPath();cx.arc(pts[i].x,pts[i].y,pts[i].r,0,7);cx.fill()}
+  if(!calm)requestAnimationFrame(frame)}
+frame();
+
+// count up
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
+  const el=e.target,to=+el.dataset.n,d=+el.dataset.d||0,t=performance.now();
+  (function s(now){const k=calm?1:Math.min((now-t)/1200,1);el.textContent=(to*(1-Math.pow(1-k,3))).toLocaleString('en',{minimumFractionDigits:d,maximumFractionDigits:d});if(k<1)requestAnimationFrame(s)})(t)}),{threshold:.5});
+document.querySelectorAll('[data-n]').forEach(n=>io.observe(n));
+
+// lenses
+const lenses=document.querySelectorAll('.lens');
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  lenses.forEach((l,i)=>l.classList.toggle('on',i==b.dataset.l))});
+
+// journey
+const stops=document.querySelectorAll('.stop'),det=document.getElementById('detail');
+function go(s){stops.forEach(x=>x.setAttribute('aria-pressed',x===s));det.textContent=s.dataset.t}
+stops.forEach(s=>s.onclick=()=>go(s));go(stops[0]);
+
+// ===== data-driven sections =====
+const L=s=>s.split('|'),TG=a=>a.length?`<div class="tags">${a.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`:'';
+const item=([t,d,s,b,g,bd,c])=>`<div class="item" data-c="${c||''}"><div class="hd"><h3>${t}${bd?`<span class="badge">${bd}</span>`:''}</h3><span class="d">${d||''}</span></div>${s?`<p class="s">${s}</p>`:''}${b&&b.length?`<ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${TG(g||[])}</div>`;
+const tl=a=>`<div class="tl">${a.map(item).join('')}</div>`, grid=a=>`<div class="g">${a.map(item).join('')}</div>`;
+const lk=a=>(a||[]).map(([l,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('');
+const acc=a=>a.map(([t,g,b,l,bd])=>`<details class="item"><summary><div><h3>${t}${bd?`<span class="badge">${bd}</span>`:''}</h3>${TG(g)}</div></summary><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul>${lk(l)}</details>`).join('');
+const pods=a=>`<div class="g">${a.map(([r,t,d,u,e,i])=>`<a class="item pod" href="${u}" target="_blank" rel="noopener"><div class="cv"><span>${e}</span>${i?`<img src="${i}" alt="${t}" onerror="this.remove()">`:''}</div><small>${r}</small><h3>${t}</h3><p class="s">${d}</p></a>`).join('')}</div>`;
+const cloud=a=>`<div class="g">${a.map(([t,g])=>`<div class="item"><h3>${t}</h3>${TG(g.split(','))}</div>`).join('')}</div>`;
+const miles=a=>`<div class="fl" id="fl">${['All','Conferences','Awards','Scholarships','Trainings'].map((x,i)=>`<button class="${i?'':'on'}" data-f="${i?x:''}">${x}</button>`).join('')}</div><div class="g" id="ml">${a.map(([t,d,s,c])=>item([t,d,s,[],[],'',c])).join('')}</div>`;
+const Q=[["It is impossible for a man to learn what he thinks he already knows.","Epictetus","Commonly attributed; wording varies."],["You have power over your mind, not outside events.","Marcus Aurelius","Adapted from Meditations."],["Nicht die Dinge selbst beunruhigen die Menschen, sondern ihre Urteile über die Dinge.","Epiktet","Handbüchlein der Moral, §5."],["Vince te ipsum.","Conquer yourself","A traditional Latin maxim."],["Sustine et abstine.","Bear and forbear","Associated with Epictetus and Stoic practice."]];
+const quote=()=>`<div class="qb"><p id="qt"></p><cite id="qc"></cite><small id="qs"></small></div><button class="qn" id="qn">Another quote →</button>`;
+const S=[
+['education','Education','Where I studied','Education & fellowships',()=>tl([
+["Master's in Chemoinformatics (M2)","Sep 2026 – now","University of Strasbourg · France",["Erasmus Mundus Joint Master Scholarship"],L("Quantum chemistry|Molecular dynamics|Data mining|Structure-based CADD|Drug discovery")],
+["Master's in Bioorganic Chemistry (M1)","Sep 2025 – Jul 2026","NOVA FCT · Lisbon, Portugal",["Computational chemistry, molecular modelling, ML and molecular design"],L("Medicinal chemistry|Physical organic|Asymmetric organic|Quantum chemistry|Advanced programming")],
+["BSc Pharmaceutical Sciences","2018 – 2023","Mansoura University · Egypt",["GPA 3.96, ranked 7th of 850","Full tuition waiver for the final three years"],[]],
+["Digital Transformation Course","Oct 2021","Instituto Tecnológico de Canarias · Spain",["Fundación Mujeres por África scholarship: intro to ML and IoT"],[]]])],
+['research','Research','What I investigate','Research experience',()=>tl([
+["Research Intern, Computer-Aided Drug Design","May 2026 – now","LAQV-REQUIMTE, NOVA FCT",["QSAR and ML models for molecular activity","Descriptors, fingerprints, chemical space and applicability-domain analysis","Virtual screening, docking and reproducible Python/RDKit workflows"],["QSAR","RDKit","Docking"]],
+["Research Intern, Pharmaceutical Ionic Liquids","Jun – Jul 2026","LAQV-REQUIMTE, NOVA FCT",["Synthesised ammonium/morpholinium ionic liquids with carboxylate and amino-acid anions","NMR, ATR-FTIR and DSC to link structure to solubility and transport behaviour"],["NMR","ATR-FTIR","DSC"]],
+["Master's Thesis: Computational Fragment Screening","Jan – Jun 2027","University of Münster · Germany",["Fragment library for affinity mass spectrometry: screening and interaction analysis"],[],"Planned"]])],
+['lab','Lab','Hands on the bench','Laboratory training',()=>grid([
+["Applied Organic Synthesis","Mar – Apr 2026","",["Five-step synthesis of a solifenacin intermediate, incl. Bischler–Napieralski and chiral resolution","TLC, ¹H NMR, IR, polarimetry"],["Multi-step synthesis","Chiral resolution"]],
+["Asymmetric Organic Chemistry I","2025–26","",["Felkin–Anh-guided NaBH₄ reductions and acetonide protection","L-proline-catalysed piperidinone synthesis"],["Organocatalysis","Column chromatography"]],
+["Bioorganic Analytics","2025–26","",["GC column testing (Grob) and HS-SPME-GC-MS of perfume volatiles","LC-ESI-MS/MS of emerging pollutants"],["GC-MS","LC-MS/MS"]],
+["Biomolecular Mass Spectrometry","2025–26","",["Intact-protein MALDI-TOF and ESI-QqTOF","Bottom-up proteomics: digestion, StageTips, nanoLC-MS/MS"],["Proteomics","MALDI-TOF"]]])],
+['projects','Projects','Things I built','Projects (tap to open)',()=>acc([
+["RhineScan: Prioritised Non-Target Screening",L("Python|LC-HRMS/MS|pyOpenMS|RDKit|MassBank|matchms"),["End-to-end prioritised non-target workflow for LC-HRMS/MS data from 8 Rhine sites","Suspect screening of 29 compounds with RDKit/PubChem verification and MassBank spectral matching","21 features with significant downstream trends (BH q < 0.05), incl. a step change at Worms","Honestly evaluated as a spatial-gradient proxy, not a validated early-warning system"],[["GitHub","https://github.com/Mirna-ASHRI/RhineScan"],["Limitations","https://github.com/Mirna-ASHRI/RhineScan#limitations"]]],
+["MolCurator: AI Agent for Molecular Benchmark Sets",L("LangGraph|Claude Haiku 4.5|STONED SELFIES|GFN2-xTB|ORCA|CatBoost"),["Grows a benchmark set from a seed molecule toward a target such as a HOMO-LUMO or S1–T1 gap (TADF candidates)","Round by round: generate, predict (xTB + CatBoost), screen, validate with ORCA, curate","An LLM plans each round; rule-based fallbacks and fixed budgets keep runs reproducible","Web app, HTTP API and batch mode included"],[["GitHub","https://github.com/varunrishi/molcurator"],["LinkedIn post","https://lnkd.in/p/epCn2DH7"],["Demo video","https://lnkd.in/p/e52cFMGS"]],"OSI Hackathon · Oct 2026"],
+["Kaggle: Molecular Data ML (MMLI / UIUC)",L("scikit-learn|QSAR|Symbolic regression"),["Predicted photostability lifetimes (T80) from ~150 features with Ridge and Random Forest","Repeated K-fold CV, SelectKBest, permutation importance, Lasso and symbolic regression for interpretable structure–property links"],[["GitHub","https://github.com/Mirna-ASHRI/MolecularDataMachineLearningProject"]]],
+["Aqueous Solubility with Hybrid Representations",L("RDKit|XGBoost|Random Forest|Streamlit"),["~9,980 compounds; Morgan fingerprints combined with physicochemical descriptors","Random Forest and XGBoost, plus a Streamlit app that predicts from SMILES","Poster at the 2026 Strasbourg Summer School"],[]],
+["Enveda CASMI 2026: Molecule ID from Mass Spectra",L("LC-MS/MS|Structure prediction"),["ML models that predict structures from tandem mass spectra"],[],"In progress"]])],
+['work','Work','Teaching & research','Professional experience',()=>tl([
+["Teaching & Research Assistant, Analytical Chemistry","Jan 2025 – now","Mansoura University · Egypt",["Research support, analytical methods, undergraduate mentoring"]],
+["French Instructor","Jul 2024 – Jul 2025","Coucou de France · Remote",["Interactive online lessons for all levels"]],
+["IGCSE ESL Teacher","Nov 2023 – Feb 2024","Mansoura College British International School",["Environmental Management plus ESL support"]],
+["English Instructor","Oct 2023 – Jul 2024","Upedia · Remote",["50+ students aged 12 to 65 from many cultures"]]])],
+['leadership','Leadership','Beyond the lab','Volunteering & youth associations',()=>tl([
+["Vice-President","Aug 2024 – now","BETA Europe · Belgium",["Outreach for marginalised youth; inclusive cross-country teams"]],
+["Diversity Coordinator, Ex-Secretary-General & Partnerships Manager","Feb 2022 – Nov 2024","MEUS, BETA France",["€80,000+ raised through fundraising and grants","200+ potential stakeholders engaged"]],
+["Research Fellow","Feb – Jun 2024","Oath for Sustainability Network",["Psychosocial effects of climate change on vulnerable populations"]],
+["Head of Languages & Translation Office","Nov 2021 – Aug 2023","Mediterranean Youth Foundation",["Climate-resilience campaigns and educational materials; also coordinated virtual dialogues (2022)"]],
+["Content Team Member","Mar – Oct 2023","MEU Côte d'Azur",["Simplified French content on greenhouse gas emissions"]]])],
+['podcasts','Podcasts','Voices','Podcasts',()=>pods([
+["Host","MEUStream · Tiemo Wölken","Podcasting with Members of the European Parliament","https://open.spotify.com/episode/3jG3JTbXtDKd1wQ3ToqWbN","🎙️","meustream.jpeg"],
+["Host","MEUStream · Niklas Nienaß","Podcasting with Members of the European Parliament","https://open.spotify.com/episode/1x5s47LvzkGkUqzA42Gc91","🎙️","meuss.jpeg"],
+["Guest · Sep 2024","Coucou De France","My journey with the French language, Ep. II","https://www.facebook.com/share/v/1Ffz4fqPKk/","🇫🇷","coucou.jpeg"],
+["Host · Jul 2022","Radio La Voce Di Arda","Tolkien Course, Ep. XIX","https://podcasts.apple.com/us/podcast/radio-la-voce-di-arda/id1491100986","🧙","voce.jpeg"]])],
+['skills','Skills','Toolbox','Skills & research interests',()=>cloud([
+["Computational chemistry","ORCA,MOPAC,AutoDock Vina,AMBER,GaussView,PyMOL,Open Babel,DataWarrior,YASARA"],
+["Methods","DFT,Docking,Molecular dynamics,QSAR/QSPR,Fingerprints,Applicability domain,Virtual screening"],
+["Programming","Python,RDKit,NumPy,Pandas,scikit-learn,XGBoost,SQL,Bash,Streamlit,Git,Linux"],
+["Experimental","Organic synthesis,Chiral resolution,TLC,NMR,ATR-FTIR,DSC,Polarimetry,Pharmaceutical analysis"],
+["Research interests","CADD,Environmental cheminformatics,Mass spectrometry,Metabolomics,ML for molecular design,Quantum chemistry,ML for catalysis,Neuropharmacology"]])],
+['milestones','Milestones','Recognition','Conferences, awards & training',()=>miles([
+["BCADD-2026 E-Poster","Oct 2026","1 of 69 posters selected · Online","Conferences"],
+["Strasbourg Summer School (CS3)","Jun 2026","Poster: aqueous solubility prediction","Conferences"],
+["Pharmaceutical Analytical Chemistry Conf.","Dec 2021","Mansoura University","Conferences"],
+["🥉 Ideal Student Competition","2022","Third place, all Egyptian universities","Awards"],
+["🥇 Al-Abakera Families Show S2","2020","First place","Awards"],
+["Erasmus Mundus Joint Master","2025 – now","Chemoinformatics+ scholarship","Scholarships"],
+["DEPI UI/UX & Graphic Design","Oct 2024","Digital Egyptian Pioneers Initiative","Scholarships"],
+["Front-End Development","Mar – Jun 2024","UN Women & National Council for Women","Scholarships"],
+["Sustainable NGOs Academy","2025","Erasmus+ KA2 · 30h","Trainings"],
+["Soliya Virtual Exchange","Mar 2025","Intercultural dialogue programme","Trainings"],
+["Women in Entrepreneurship","Mar 2024","American Corner & Aspire Training","Trainings"]])],
+['quotes','Quotes','Food for thought','Favourite quotes',quote]];
+const app=document.getElementById('app'),nav=document.getElementById('nav');
+nav.innerHTML='<a href="#about">About</a>'+S.map(s=>`<a href="#${s[0]}">${s[1]}</a>`).join('')+'<a href="#contact">Contact</a>';
+app.innerHTML=S.map(([id,,k,h,f])=>`<section id="${id}" class="rv"><div class="k">${k}</div><h2>${h}</h2>${f()}</section>`).join('');
+document.querySelectorAll('#about,.cta').forEach(e=>e.classList.add('rv'));
+const sec=[...document.querySelectorAll('section[id]')],links=[...nav.querySelectorAll('a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');links.forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('on',on);if(on)nav.scrollTo({left:a.offsetLeft-80,behavior:'smooth'})})}}),{rootMargin:'-35% 0px -55% 0px'});
+const ro=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.08});
+sec.forEach(s=>{so.observe(s);ro.observe(s)});
+document.querySelectorAll('#fl button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#fl button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('#ml .item').forEach(i=>i.style.display=!b.dataset.f||i.dataset.c===b.dataset.f?'':'none')});
+let qi=0;function sq(){const q=Q[qi];qt.textContent='“'+q[0]+'”';qc.textContent=q[1];qs.textContent=q[2]}
+sq();qn.onclick=()=>{qi=(qi+1)%Q.length;sq()};
 </script>
-<script>
-(function(){
-  var root = document.documentElement;
-  var tb = document.getElementById('theme');
-  function setTheme(t){
-    root.setAttribute('data-theme', t);
-    tb.textContent = t === 'dark' ? '☀️' : '🌙';
-    try { localStorage.setItem('theme', t); } catch(e){}
-  }
-  tb.addEventListener('click', function(){
-    setTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
-  });
-  var th = 'light';
-  try { th = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch(e){}
-  setTheme(th);
-})();
-</script>
-  <script src="i18n.js"></script>
 </body>
 </html>
