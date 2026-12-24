@@ -686,7 +686,11 @@ window.TR={
 "As an ex-musician, “One Man’s Dream” by Yanni has guided my soul many times and pushed me to pursue my dreams. That’s why it plays here.": "Als ehemalige Musikerin hat mich „One Man’s Dream“ von Yanni oft in meiner Seele geleitet und angetrieben, meine Träume zu verfolgen. Deshalb läuft es hier.",
 "♪ “One Man’s Dream” by Yanni means the world to me ✦ © Yanni, all rights reserved to the artist and his label.": "♪ „One Man’s Dream“ von Yanni bedeutet mir die Welt ✦ © Yanni, alle Rechte beim Künstler und seinem Label.",
 "♪ Music: “One Man’s Dream” by Yanni, a song that means the world to me: it guided my soul and pushed me to pursue my dreams ✦ © Yanni, all rights reserved to the artist and his label · streamed via YouTube.": "♪ Musik: „One Man’s Dream“ von Yanni, ein Lied, das mir die Welt bedeutet: Es hat meine Seele geleitet und mich angetrieben, meine Träume zu verfolgen ✦ © Yanni, alle Rechte beim Künstler und seinem Label · über YouTube gestreamt.",
-"📸 See photos in the personal side": "📸 Fotos auf der persönlichen Seite ansehen"
+"📸 See photos in the personal side": "📸 Fotos auf der persönlichen Seite ansehen",
+"Pink": "Rosa",
+"Purple": "Lila",
+"Blue": "Blau",
+"Black & orange": "Schwarz und Orange"
 },
 "es": {
 "Hi, I'm": "Hola, soy",
@@ -1374,7 +1378,11 @@ window.TR={
 "As an ex-musician, “One Man’s Dream” by Yanni has guided my soul many times and pushed me to pursue my dreams. That’s why it plays here.": "Como exmúsica, «One Man’s Dream» de Yanni ha guiado mi alma muchas veces y me ha empujado a perseguir mis sueños. Por eso suena aquí.",
 "♪ “One Man’s Dream” by Yanni means the world to me ✦ © Yanni, all rights reserved to the artist and his label.": "♪ «One Man’s Dream» de Yanni significa muchísimo para mí ✦ © Yanni, todos los derechos reservados al artista y su sello.",
 "♪ Music: “One Man’s Dream” by Yanni, a song that means the world to me: it guided my soul and pushed me to pursue my dreams ✦ © Yanni, all rights reserved to the artist and his label · streamed via YouTube.": "♪ Música: «One Man’s Dream» de Yanni, una canción que significa muchísimo para mí: guió mi alma y me empujó a perseguir mis sueños ✦ © Yanni, todos los derechos reservados al artista y su sello · emitida vía YouTube.",
-"📸 See photos in the personal side": "📸 Ver fotos en el lado personal"
+"📸 See photos in the personal side": "📸 Ver fotos en el lado personal",
+"Pink": "Rosa",
+"Purple": "Morado",
+"Blue": "Azul",
+"Black & orange": "Negro y naranja"
 },
 "it": {
 "Hi, I'm": "Ciao, sono",
@@ -2062,7 +2070,11 @@ window.TR={
 "As an ex-musician, “One Man’s Dream” by Yanni has guided my soul many times and pushed me to pursue my dreams. That’s why it plays here.": "Da ex musicista, «One Man’s Dream» di Yanni ha guidato la mia anima molte volte e mi ha spinta a inseguire i miei sogni. Per questo suona qui.",
 "♪ “One Man’s Dream” by Yanni means the world to me ✦ © Yanni, all rights reserved to the artist and his label.": "♪ «One Man’s Dream» di Yanni significa moltissimo per me ✦ © Yanni, tutti i diritti riservati all'artista e alla sua etichetta.",
 "♪ Music: “One Man’s Dream” by Yanni, a song that means the world to me: it guided my soul and pushed me to pursue my dreams ✦ © Yanni, all rights reserved to the artist and his label · streamed via YouTube.": "♪ Musica: «One Man’s Dream» di Yanni, una canzone che significa moltissimo per me: ha guidato la mia anima e mi ha spinta a inseguire i miei sogni ✦ © Yanni, tutti i diritti riservati all'artista e alla sua etichetta · in streaming da YouTube.",
-"📸 See photos in the personal side": "📸 Vedi le foto nel lato personale"
+"📸 See photos in the personal side": "📸 Vedi le foto nel lato personale",
+"Pink": "Rosa",
+"Purple": "Viola",
+"Blue": "Blu",
+"Black & orange": "Nero e arancione"
 },
 "pt": {
 "Hi, I'm": "Olá, sou a",
@@ -2750,6 +2762,10 @@ window.TR={
 "As an ex-musician, “One Man’s Dream” by Yanni has guided my soul many times and pushed me to pursue my dreams. That’s why it plays here.": "Como ex-música, «One Man’s Dream» de Yanni guiou a minha alma muitas vezes e empurrou-me a perseguir os meus sonhos. Por isso toca aqui.",
 "♪ “One Man’s Dream” by Yanni means the world to me ✦ © Yanni, all rights reserved to the artist and his label.": "♪ «One Man’s Dream» de Yanni significa muito para mim ✦ © Yanni, todos os direitos reservados ao artista e à sua editora.",
 "♪ Music: “One Man’s Dream” by Yanni, a song that means the world to me: it guided my soul and pushed me to pursue my dreams ✦ © Yanni, all rights reserved to the artist and his label · streamed via YouTube.": "♪ Música: «One Man’s Dream» de Yanni, uma canção que significa muito para mim: guiou a minha alma e empurrou-me a perseguir os meus sonhos ✦ © Yanni, todos os direitos reservados ao artista e à sua editora · transmitida via YouTube.",
-"📸 See photos in the personal side": "📸 Ver fotografias no lado pessoal"
+"📸 See photos in the personal side": "📸 Ver fotografias no lado pessoal",
+"Pink": "Rosa",
+"Purple": "Roxo",
+"Blue": "Azul",
+"Black & orange": "Preto e laranja"
 }
 };
