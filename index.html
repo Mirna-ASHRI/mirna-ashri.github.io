@@ -280,8 +280,8 @@ html,body{overflow-x:clip}
 
 /* fit the whole landing in one screen */
 .hero{padding:22px 22px 24px;display:flex;align-items:center;justify-content:center}
-.hero .avatar{width:clamp(120px,23vh,200px);height:clamp(120px,23vh,200px)}
-@media(min-height:800px){.hero .avatar{width:clamp(170px,28vh,300px);height:clamp(170px,28vh,300px)}}
+.hero .avatar{width:clamp(150px,30vh,260px);height:clamp(150px,30vh,260px)}
+@media(min-height:800px){.hero .avatar{width:clamp(220px,31vh,420px);height:clamp(220px,31vh,420px)}}
 .avwrap{margin-bottom:8px}
 .hero h1{font-size:clamp(2.2rem,7vh,4rem)}
 .titles{margin:8px 0 2px}.titles span{padding:6px 14px;font-size:.92rem}
@@ -293,7 +293,7 @@ html,body{overflow-x:clip}
 .ask{margin:14px 0 10px;font-size:clamp(1.2rem,2.6vh,1.6rem)}
 .pick{padding:14px 20px}.pick .pi{font-size:1.9rem}.pick b{font-size:1.15rem;margin:2px 0}.pick>span:not(.pi){font-size:.88rem}.pick em{margin-top:6px}
 .sndhint{margin:8px 0 0;font-size:.8rem}
-@media(max-height:760px){.aboutme,.hero .sub{display:none}}
+@media(max-height:820px){.aboutme,.hero .sub{display:none}}
 
 
 html[data-pal=blue] .mnote{max-width:640px;margin:8px auto 0;color:var(--muted);font-size:.8rem;font-style:italic;line-height:1.45;pointer-events:auto}@media(max-height:1000px){.hero .mnote{display:none}}
@@ -406,7 +406,7 @@ section[id]{scroll-margin-top:78px}
  .nav .dd{grid-template-columns:1fr 1fr}
  .tick{font-size:.7rem!important;padding:7px 0!important;margin-top:0!important}
  .hero{min-height:calc(100dvh - 48px)!important;padding:16px 16px 20px!important}
- .hero .avatar{width:clamp(110px,19vh,150px)!important;height:clamp(110px,19vh,150px)!important;border-width:4px}
+ .hero .avatar{width:clamp(140px,25vh,200px)!important;height:clamp(140px,25vh,200px)!important;border-width:4px}
  .hero h1{font-size:2.3rem!important}
  .hero .chips a,.chips a{padding:6px 13px!important;font-size:.85rem}
  .hero .sub,.aboutme{font-size:.92rem!important;line-height:1.4}
@@ -501,7 +501,7 @@ section[id]{scroll-margin-top:78px}
   <div class="detail" id="detail"></div>
 </section>
 
-<section>
+<section id="languages" style="scroll-margin-top:90px">
   <div class="k">Nine languages</div><h2>I speak all of these: say hello! (hover to flip)</h2>
   <div class="langs">
     <div class="lang" tabindex="0"><div class="fr"><span><b>مرحبا</b><small>Arabic</small></span></div><div class="bk"><span><b>Native</b><small>Arabic</small></span></div></div>
@@ -524,7 +524,7 @@ section[id]{scroll-margin-top:78px}
 
 <div id="malert" hidden><div class="mbx" role="dialog" aria-labelledby="mat"><div class="mi">🎧</div><div class="mt"><h3 id="mat">Music alert</h3><p>This site has soft background music (One Man’s Dream by Yanni). Would you like to play it? You can switch it off anytime with the speaker button.</p><p><i>🎹 As an ex-musician, “One Man’s Dream” by Yanni has guided my soul many times and pushed me to pursue my dreams. That’s why it plays here.</i></p><div class="ma"><button class="y" id="may">🎶 Yes, play it softly</button><button id="man">🔇 No thanks, silence</button></div><small>♪ “One Man’s Dream” by Yanni means the world to me ✦ © Yanni, all rights reserved to the artist and his label.</small></div></div></div>
 <p class="mcredit" id="mcredit">♪ Music: “One Man’s Dream” by Yanni, a song that means the world to me: it guided my soul and pushed me to pursue my dreams ✦ © Yanni, all rights reserved to the artist and his label · streamed via YouTube.</p>
-<script>window.fb=function(im){var l=(im.getAttribute("data-l")||"").split("|"),i=+(im.getAttribute("data-i")||0)+1;if(i<l.length){im.setAttribute("data-i",i);im.src=l[i]}else{var f=im.closest("figure");if(f)f.remove();else{im.remove()}}};</script>
+<script>window.fb=function(im){var l=(im.getAttribute("data-l")||"").split("|"),i=+(im.getAttribute("data-i")||0)+1;if(i<l.length){im.setAttribute("data-i",i);im.src=l[i]}else{var f=im.closest("figure");if(/[?&](setup|debug)/.test(location.search)&&f){f.innerHTML='<div style="padding:30px 12px;border:2px dashed #e0467c;border-radius:10px;font:600 .8rem sans-serif;text-align:center;color:#c2306f;background:#fff">📷 Not found on the server:<br>'+(l[0]||"").replace(/^photos\//,"")+'<br><small>upload this file to GitHub</small></div>'}else if(f)f.remove();else{im.remove()}}};</script>
 <script>if(/[?&]setup/.test(location.search)){document.addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.className="setupbar";d.textContent="SETUP MODE: the dashed boxes show where photos go. Remove ?setup=1 from the address to see the normal site.";document.body.appendChild(d)})}</script>
 <script src="chapters.js"></script>
 <script src="translations.js"></script>
@@ -852,7 +852,7 @@ const BI=[
 ['research','🔬 Research',/research|recherche|forschung|investigaci[oó]n|dft|qsar|intern|stage|praktik|pr[aá]ctica|ricerca|tirocinio|investiga[cç][aã]o|est[aá]gio/i,'pro','#research','Here is the research: drug-design models, ionic liquids and DFT reaction mechanisms.'],
 ['lab','🧪 Lab skills',/\blab\b|labo|labor|laborat[oó]rio|synth|nmr|rmn|spectr/i,'pro','#lab','Laboratory training, with a reaction roulette at the bottom. Goggles on!'],
 ['projects','💻 Projects',/project|projet|proyecto|progett|projeto|code|c[oó]digo|codice|python|github|kaggle|rhine|molcurator/i,'pro','#projects','Projects: RhineScan, MolCurator, Kaggle challenges and more. Tap one to open it.'],
-['languages','🗣️ Languages',/language|langue|sprache|idioma|lengua|polyglot|polígl|speak|parle|spreche|hablo|lingue|l[ií]nguas?|parlo|falo|arabic|french|german|spanish/i,'pro','#about .langs','Nine languages! Hover over the cards to see my level in each.'],
+['languages','🗣️ Languages',/language|langue|sprache|idioma|lengua|polyglot|polígl|speak|parle|spreche|hablo|lingue|l[ií]nguas?|parlo|falo|arabic|french|german|spanish/i,'pro','#languages','Nine languages! Hover over the cards to see my level in each.'],
 ['paintings','🎨 Paintings',/embroider|broderie|sticken|bordado|ricamo|cross.?stitch|point de croix|paint|peintur|gem[aä]lde|malerei|pintur|dipint|quadr|art\b|gallery|galerie|galer[ií]a|drawing|dessin|zeichn|dibujo/i,'fun','#paintings,#soon','Off to the gallery: my paintings, framed. (If the gallery is empty, more are on the way!)'],
 ['photos','📸 Travel photos',/photo|foto|bilder|picture|travel|voyage|reise|viaje|portugal|lisbon|lisbonne|lissabon|lisboa|lisbona|foto|viagg|trip|spain|spanien|espa[nñ]a|france|frankreich|francia/i,'fun','#appf section[id]','Off to the travel chapters: pastéis, cobblestones and a lot of sunsets.'],
 ['song','🎵 What music is this?',/what.*(music|song|playing)|which (music|song)|this (music|song)|song|yanni|one man|musique (qui|jou)|quelle musique|welche musik|qu[eé] m[uú]sica|che musica|qual.*m[uú]sica|m[uú]sica.*(toca|tocando)/i,null,null,"That’s “One Man’s Dream” by Yanni 🎹, a piece I love to work to. All rights belong to the artist and his label. Use the speaker button at the top to mute it."],
