@@ -690,7 +690,9 @@ window.TR={
 "Pink": "Rosa",
 "Purple": "Lila",
 "Blue": "Blau",
-"Black & orange": "Schwarz und Orange"
+"Black & orange": "Schwarz und Orange",
+"Play music": "Musik abspielen",
+"Stop music": "Musik stoppen"
 },
 "es": {
 "Hi, I'm": "Hola, soy",
@@ -1382,7 +1384,9 @@ window.TR={
 "Pink": "Rosa",
 "Purple": "Morado",
 "Blue": "Azul",
-"Black & orange": "Negro y naranja"
+"Black & orange": "Negro y naranja",
+"Play music": "Reproducir música",
+"Stop music": "Parar la música"
 },
 "it": {
 "Hi, I'm": "Ciao, sono",
@@ -2074,7 +2078,9 @@ window.TR={
 "Pink": "Rosa",
 "Purple": "Viola",
 "Blue": "Blu",
-"Black & orange": "Nero e arancione"
+"Black & orange": "Nero e arancione",
+"Play music": "Riproduci musica",
+"Stop music": "Ferma la musica"
 },
 "pt": {
 "Hi, I'm": "Olá, sou a",
@@ -2766,6 +2772,8 @@ window.TR={
 "Pink": "Rosa",
 "Purple": "Roxo",
 "Blue": "Azul",
-"Black & orange": "Preto e laranja"
+"Black & orange": "Preto e laranja",
+"Play music": "Tocar música",
+"Stop music": "Parar a música"
 }
 };
