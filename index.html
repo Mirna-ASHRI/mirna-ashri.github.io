@@ -270,6 +270,29 @@ body:not([data-view="home"]) #landing{display:none}
 .bi{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
 .bi input{flex:1;min-width:0;border:1px solid var(--line);border-radius:99px;padding:8px 14px;background:var(--bg);color:var(--ink);font:.9rem var(--sans)}
 .bi button{border:0;border-radius:99px;padding:8px 14px;background:var(--rose);color:#fff;font:600 .85rem var(--sans)}[data-theme=dark] .bi button{color:#2a1018}
+
+/* full-bleed landing */
+html,body{overflow-x:clip}
+.shell{max-width:1180px}
+.hero{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);border-radius:0 0 48px 48px}
+.tick{margin-left:calc(50% - 50vw);margin-right:calc(50% - 50vw);transform:none}
+.hero .in{width:100%;max-width:1100px;margin:0 auto}
+
+/* fit the whole landing in one screen */
+.hero{padding:22px 22px 24px;display:flex;align-items:center;justify-content:center}
+.hero .avatar{width:clamp(96px,17vh,150px);height:clamp(96px,17vh,150px)}
+.avwrap{margin-bottom:8px}
+.hero h1{font-size:clamp(2.2rem,7vh,4rem)}
+.titles{margin:8px 0 2px}.titles span{padding:6px 14px;font-size:.92rem}
+.hero .typed{margin:8px 0 2px;font-size:1.15rem;min-height:1.6em}
+.aboutme{font-size:.98rem;margin-top:2px}
+.hero .sub{margin:4px 0 10px;font-size:.9rem}
+.hero .chips a{padding:6px 16px}
+.status{margin-top:10px;padding:5px 14px;font-size:.85rem}
+.ask{margin:14px 0 10px;font-size:clamp(1.2rem,2.6vh,1.6rem)}
+.pick{padding:14px 20px}.pick .pi{font-size:1.9rem}.pick b{font-size:1.15rem;margin:2px 0}.pick>span:not(.pi){font-size:.88rem}.pick em{margin-top:6px}
+.sndhint{margin:8px 0 0;font-size:.8rem}
+@media(max-height:760px){.aboutme,.hero .sub{display:none}}
 </style>
 </head>
 <body data-view="home">
