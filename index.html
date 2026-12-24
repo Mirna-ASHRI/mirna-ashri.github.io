@@ -331,12 +331,12 @@ body{transition:background .5s,color .5s}
 
 .opento{display:inline-block;margin:10px 0 0;padding:6px 16px;border-radius:99px;background:linear-gradient(135deg,var(--blush),var(--card));border:1px solid var(--petal);color:var(--deep);font-weight:600;font-size:.86rem;pointer-events:auto}
 @media(max-height:700px){.hero .opento{display:none}}
-#malert{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(30,10,25,.55);backdrop-filter:blur(6px);padding:20px}
-#malert[hidden]{display:none}
-#malert .mb{background:var(--card);color:var(--ink);border-radius:26px;padding:26px 28px;max-width:420px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.35);border:2px solid var(--petal)}
-#malert h3{font:600 1.35rem var(--serif);margin:6px 0 8px}#malert p{margin:0 0 16px;color:var(--muted);font-size:.95rem}#malert small{display:block;margin-top:12px;color:var(--muted);font-size:.75rem}
-#malert .ma{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}#malert button{padding:10px 20px;border-radius:99px;border:1px solid var(--rose);font:600 .95rem var(--sans);cursor:pointer;background:var(--card);color:var(--deep)}#malert button.y{background:var(--rose);color:#fff}
-.phold{background:transparent!important;box-shadow:none!important;border:3px dashed var(--rose);display:grid;place-items:center;min-height:230px;padding:14px;text-align:center}.phold div{display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:var(--muted)}.phold b{color:var(--deep)}.phold code{background:var(--blush);color:var(--deep);padding:3px 8px;border-radius:8px;font-size:.78rem;word-break:break-all}.setupbar{position:fixed;left:0;right:0;top:0;z-index:150;background:#222;color:#fff;text-align:center;font:600 .82rem var(--sans);padding:6px}
+#malert{position:fixed;left:14px;top:14px;z-index:200;width:min(calc(100vw - 28px),400px);pointer-events:none}#malert[hidden]{display:none}
+#malert .mbx{pointer-events:auto;background:var(--card);color:var(--ink);border-radius:18px;padding:10px 14px;display:flex;gap:12px;align-items:flex-start;text-align:left;box-shadow:0 10px 30px rgba(0,0,0,.22);border:2px solid var(--petal);animation:malin .5s ease}
+@keyframes malin{from{opacity:0;transform:translateY(-14px)}}
+#malert .mi{font-size:1.7rem;line-height:1}
+#malert h3{font:600 .98rem var(--serif);margin:0 0 2px}#malert p{margin:0 0 7px;color:var(--muted);font-size:.8rem;line-height:1.35}#malert small{display:block;margin-top:6px;color:var(--muted);font-size:.66rem}
+#malert .ma{display:flex;gap:8px;flex-wrap:wrap}#malert button{padding:6px 13px;border-radius:99px;border:1px solid var(--rose);font:600 .82rem var(--sans);cursor:pointer;background:var(--card);color:var(--deep)}#malert button.y{background:var(--rose);color:#fff}
 /* gallery frames for paintings */
 .gal{gap:44px 34px}
 .pol.frm{background:#f7f1e3;padding:16px;border-radius:2px;border:11px solid #b8893a;border-image:linear-gradient(135deg,#e8c778,#a8741f 45%,#e8c778 70%,#8d5f16) 1;box-shadow:0 18px 36px rgba(0,0,0,.3),inset 0 0 0 2px #e9d9ae,inset 0 0 18px rgba(0,0,0,.18)}
@@ -479,7 +479,7 @@ section[id]{scroll-margin-top:78px}
 
 </div>
 
-<div id="malert" hidden><div class="mb" role="dialog" aria-modal="true" aria-labelledby="mat"><div style="font-size:2.2rem">🎧</div><h3 id="mat">Music alert</h3><p>This site has soft background music (One Man’s Dream by Yanni). Would you like to play it? You can switch it off anytime with the speaker button.</p><div class="ma"><button class="y" id="may">🎶 Yes, play it softly</button><button id="man">🔇 No thanks, silence</button></div><small>♪ © Yanni, all rights reserved to the artist and his label.</small></div></div>
+<div id="malert" hidden><div class="mbx" role="dialog" aria-labelledby="mat"><div class="mi">🎧</div><div class="mt"><h3 id="mat">Music alert</h3><p>This site has soft background music (One Man’s Dream by Yanni). Would you like to play it? You can switch it off anytime with the speaker button.</p><div class="ma"><button class="y" id="may">🎶 Yes, play it softly</button><button id="man">🔇 No thanks, silence</button></div><small>♪ © Yanni, all rights reserved to the artist and his label.</small></div></div></div>
 <p class="mcredit" id="mcredit">♪ Music: “One Man’s Dream” by Yanni · © Yanni, all rights reserved to the artist and his label · streamed via YouTube.</p>
 <script>if(/[?&]setup/.test(location.search)){document.addEventListener("DOMContentLoaded",()=>{const d=document.createElement("div");d.className="setupbar";d.textContent="SETUP MODE: the dashed boxes show where photos go. Remove ?setup=1 from the address to see the normal site.";document.body.appendChild(d)})}</script>
 <script src="chapters.js"></script>
@@ -765,23 +765,25 @@ function synthStart(){
 function synthStop(){if(!sy)return;const s=sy;sy=null;clearInterval(s.id);s.out.gain.linearRampToValueAtTime(0,s.ctx.currentTime+.6);setTimeout(()=>s.ctx.close(),800)}
 function ytInit(){
   if(yt||!YTID)return;const d=document.createElement('div');d.id='ytp';d.style.cssText='position:fixed;left:-300px;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none';document.body.appendChild(d);
-  const mk=()=>{yt=new YT.Player('ytp',{width:200,height:200,videoId:YTID,playerVars:{autoplay:0,controls:0,loop:1,playlist:YTID,playsinline:1,rel:0},events:{onReady:()=>{ytReady=true;yt.setVolume(40);if(ytWant&&!userOff){yt.playVideo()}sndUI()},onStateChange:e=>{if(e.data===0)yt.playVideo();sndUI()},onError:()=>{useYT=false;ytWant=false;toSynth()}}})};
+  const mk=()=>{yt=new YT.Player('ytp',{width:200,height:200,videoId:YTID,playerVars:{autoplay:0,start:2,controls:0,loop:1,playlist:YTID,playsinline:1,rel:0},events:{onReady:()=>{ytReady=true;yt.setVolume(40);if(ytWant&&!userOff){yt.seekTo(2,true);yt.playVideo()}sndUI()},onStateChange:e=>{if(e.data===0){yt.seekTo(2,true);yt.playVideo()}sndUI()},onError:()=>{useYT=false;ytWant=false;toSynth()}}})};
   if(window.YT&&YT.Player)mk();else{window.onYouTubeIframeAPIReady=mk;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{useYT=false;toSynth()};document.head.appendChild(s)}
 }
 const ytOn=()=>ytReady&&yt&&yt.getPlayerState&&(yt.getPlayerState()===1||yt.getPlayerState()===3);
 function sndUI(){const on=useYT?(ytOn()||(ytWant&&!ytReady)):useSynth?!!sy:!bgm.paused;snd.textContent=on?'🔊':'🔇';snd.classList.toggle('on',on)}
 function fadeIn(){let v=0;bgm.volume=0;const t=setInterval(()=>{v=Math.min(.4,v+.02);bgm.volume=v;if(v>=.4)clearInterval(t)},100)}
 function toYT(){
-  if(location.protocol==='file:'){useYT=false;useSynth=true;say('🎵 YouTube cannot play when the site is opened as a file. A soft placeholder melody plays now. Put the site online (or add audio/one-mans-dream.mp3) to hear One Man’s Dream.');if(started&&!userOff)synthStart();sndUI();return}
+  if(location.protocol==='file:'){useYT=false;useSynth=true;if(started)say('🎵 YouTube cannot play when the site is opened as a file. A soft placeholder melody plays now. Put the site online (or add audio/one-mans-dream.mp3) to hear One Man’s Dream.');if(started&&!userOff)synthStart();sndUI();return}
   useYT=true;ytInit();setTimeout(()=>{if(useYT&&!ytOn()&&!userOff&&started){useYT=false;toSynth()}},7000)}
-function toSynth(){useYT=false;useSynth=true;say('🎵 I could not find audio/one-mans-dream.mp3, so a soft placeholder melody plays instead. Add the file next to index.html to hear the real song.');if(!userOff)synthStart();sndUI()}
+function toSynth(){useYT=false;useSynth=true;if(started)say('🎵 I could not find audio/one-mans-dream.mp3, so a soft placeholder melody plays instead. Add the file next to index.html to hear the real song.');if(!userOff)synthStart();sndUI()}
 function tryNext(){if(srcI<SRC.length-1){srcI++;bgm.src=SRC[srcI];bgm.load();if(!userOff&&started)playMusic(false)}else toYT()}
 let started=false;
 function playMusic(announce){
   started=true;
-  if(useYT){ytWant=true;if(ytReady)yt.playVideo();sndUI();if(announce)say("🎵 Now playing: One Man's Dream by Yanni. Tap 🔊 at the top to mute.");return}
+  if(useYT){ytWant=true;if(ytReady){if(!ytOn())yt.seekTo(2,true);yt.playVideo()}sndUI();if(announce)say("🎵 Now playing: One Man's Dream by Yanni. Tap 🔊 at the top to mute.");return}
   if(useSynth){synthStart();sndUI();return}
+  if(bgm.paused&&bgm.currentTime<2)try{bgm.currentTime=2}catch(e){}
   bgm.play().then(()=>{fadeIn();sndUI();if(announce)say("🎵 Now playing: One Man's Dream. Tap 🔊 at the top to mute.")}).catch(err=>{sndUI();if(err&&err.name==='NotSupportedError')setTimeout(()=>{if(bgm.error)tryNext()},50)})}
+bgm.loop=false;bgm.addEventListener('ended',()=>{try{bgm.currentTime=2}catch(e){}bgm.play().catch(()=>{})});
 bgm.addEventListener('error',()=>{if(!useSynth&&!useYT)tryNext()},true);
 snd.onclick=()=>{const on=useYT?(ytOn()||(ytWant&&!ytReady)):useSynth?!!sy:!bgm.paused;if(!on){userOff=false;try{localStorage.setItem('musicOff','0')}catch(e){}playMusic(false)}else{if(useYT){ytWant=false;if(ytReady)yt.pauseVideo()}else if(useSynth)synthStop();else bgm.pause();userOff=true;try{localStorage.setItem('musicOff','1')}catch(e){}sndUI()}};
 let mch=null;try{mch=localStorage.getItem('musicChoice')}catch(e){}
