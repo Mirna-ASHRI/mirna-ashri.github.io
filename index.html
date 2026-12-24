@@ -743,7 +743,9 @@ function ytInit(){
 const ytOn=()=>ytReady&&yt&&yt.getPlayerState&&(yt.getPlayerState()===1||yt.getPlayerState()===3);
 function sndUI(){const on=useYT?(ytOn()||(ytWant&&!ytReady)):useSynth?!!sy:!bgm.paused;snd.textContent=on?'🔊':'🔇';snd.classList.toggle('on',on)}
 function fadeIn(){let v=0;bgm.volume=0;const t=setInterval(()=>{v=Math.min(.4,v+.02);bgm.volume=v;if(v>=.4)clearInterval(t)},100)}
-function toYT(){useYT=true;ytInit()}
+function toYT(){
+  if(location.protocol==='file:'){useYT=false;useSynth=true;say('🎵 YouTube cannot play when the site is opened as a file. A soft placeholder melody plays now. Put the site online (or add audio/one-mans-dream.mp3) to hear One Man’s Dream.');if(started&&!userOff)synthStart();sndUI();return}
+  useYT=true;ytInit();setTimeout(()=>{if(useYT&&!ytOn()&&!userOff&&started){useYT=false;toSynth()}},7000)}
 function toSynth(){useYT=false;useSynth=true;say('🎵 I could not find audio/one-mans-dream.mp3, so a soft placeholder melody plays instead. Add the file next to index.html to hear the real song.');if(!userOff)synthStart();sndUI()}
 function tryNext(){if(srcI<SRC.length-1){srcI++;bgm.src=SRC[srcI];bgm.load();if(!userOff&&started)playMusic(false)}else toYT()}
 let started=false;
