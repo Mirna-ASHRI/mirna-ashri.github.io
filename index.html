@@ -314,6 +314,7 @@ html[data-pal=new] body[data-view=pro] .tick{background:linear-gradient(90deg,va
 #pal{font-size:1rem}
 body{transition:background .5s,color .5s}
 
+.mcredit{text-align:center;font-size:.75rem;color:var(--muted);margin:30px 16px 90px;opacity:.85}body[data-view=home] .mcredit{display:none}
 /* gallery frames for paintings */
 .gal{gap:44px 34px}
 .pol.frm{background:#f7f1e3;padding:16px;border-radius:2px;border:11px solid #b8893a;border-image:linear-gradient(135deg,#e8c778,#a8741f 45%,#e8c778 70%,#8d5f16) 1;box-shadow:0 18px 36px rgba(0,0,0,.3),inset 0 0 0 2px #e9d9ae,inset 0 0 18px rgba(0,0,0,.18)}
@@ -361,7 +362,7 @@ section[id]{scroll-margin-top:78px}
 </style>
 </head>
 <body data-view="home">
-<audio id="bgm" loop preload="none" src="audio/one-mans-dream.mp3"></audio>
+<audio id="bgm" loop preload="metadata" src="audio/one-mans-dream.mp3"></audio>
 <div id="iris"></div><div id="prog"></div>
 <div class="ctrl" id="ctrl"><button id="pal" aria-label="Try colours" title="Try colours">🎨</button><button id="snd" aria-label="Sound">🔇</button><select id="lg" aria-label="Language / Langue / Sprache / Idioma"><option value="en">EN</option><option value="fr">FR</option><option value="de">DE</option><option value="es">ES</option><option value="it">IT</option><option value="pt">PT</option></select></div>
 <button class="theme" id="theme" aria-label="Toggle dark mode">🌙</button>
@@ -389,7 +390,7 @@ section[id]{scroll-margin-top:78px}
       <button class="pick pro" data-v="pro"><span class="pi">🔬</span><b>The professional side</b><span>Research, projects, lab training, skills and the full story.</span><em>Enter →</em></button>
       <button class="pick fun" data-v="fun"><span class="pi">😎</span><b>The personal &amp; fun side</b><span>Travel photos, geeky jokes, philosophy, music and a periodic table of me.</span><em>Enter →</em></button>
     </div>
-    <p class="sndhint">🎵 Music starts when you enter. Switch it off anytime with the speaker at the top right.</p>
+    <p class="sndhint">🎵 Music starts when you enter. Switch it off anytime with the speaker at the top right.<br><small>♪ “One Man’s Dream” by Yanni · © Yanni, all rights reserved to the artist and his label.</small></p>
   </div>
 </header>
 <div id="pro" class="view"><nav class="nav" id="nav"></nav>
@@ -455,6 +456,7 @@ section[id]{scroll-margin-top:78px}
 
 </div>
 
+<p class="mcredit" id="mcredit">♪ Music: “One Man’s Dream” by Yanni · © Yanni, all rights reserved to the artist and his label · streamed via YouTube.</p>
 <script src="chapters.js"></script>
 <script src="translations.js"></script>
 <script>
@@ -720,7 +722,7 @@ const RX={"HCl+NaBH₄": "Bubbles! Hydrogen says hello. Strictly a fume-hood aff
 document.querySelectorAll('.rg').forEach(b=>b.onclick=ev=>{b.classList.add('on');rs.push(b.dataset.r);if(rs.length<2)return;const k=rs[0]===rs[1]?'same':[...rs].sort().join('+');say(RX[k]);confetti(ev.clientX,ev.clientY);rs=[];setTimeout(()=>document.querySelectorAll('.rg.on').forEach(x=>x.classList.remove('on')),900)});
 
 // ===== background music =====
-const bgm=document.getElementById('bgm'),snd=document.getElementById('snd');let userOff=false,useSynth=false,sy=null,srcI=0;
+const bgm=document.getElementById('bgm'),snd=document.getElementById('snd');let userOff=false,useSynth=false,useYT=false,yt=null,ytReady=false,ytWant=false,sy=null,srcI=0;const YTID='683P1uhZBww';
 const SRC=['audio/one-mans-dream.mp3','audio/one-mans-dream.m4a','audio/one-mans-dream.ogg','audio/one-mans-dream.wav','audio/One Man\'s Dream.mp3','audio/music.mp3'];
 try{userOff=localStorage.getItem('musicOff')==='1'}catch(e){}
 /* soft built-in placeholder melody (Web Audio), used only if no audio file is found */
@@ -733,17 +735,25 @@ function synthStart(){
   play();id=setInterval(play,4000);sy={ctx,out,id};
 }
 function synthStop(){if(!sy)return;const s=sy;sy=null;clearInterval(s.id);s.out.gain.linearRampToValueAtTime(0,s.ctx.currentTime+.6);setTimeout(()=>s.ctx.close(),800)}
-function sndUI(){const on=useSynth?!!sy:!bgm.paused;snd.textContent=on?'🔊':'🔇';snd.classList.toggle('on',on)}
+function ytInit(){
+  if(yt||!YTID)return;const d=document.createElement('div');d.id='ytp';d.style.cssText='position:fixed;left:-300px;bottom:0;width:200px;height:200px;opacity:0;pointer-events:none';document.body.appendChild(d);
+  const mk=()=>{yt=new YT.Player('ytp',{width:200,height:200,videoId:YTID,playerVars:{autoplay:0,controls:0,loop:1,playlist:YTID,playsinline:1,rel:0},events:{onReady:()=>{ytReady=true;yt.setVolume(40);if(ytWant&&!userOff){yt.playVideo()}sndUI()},onStateChange:e=>{if(e.data===0)yt.playVideo();sndUI()},onError:()=>{useYT=false;ytWant=false;toSynth()}}})};
+  if(window.YT&&YT.Player)mk();else{window.onYouTubeIframeAPIReady=mk;const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{useYT=false;toSynth()};document.head.appendChild(s)}
+}
+const ytOn=()=>ytReady&&yt&&yt.getPlayerState&&(yt.getPlayerState()===1||yt.getPlayerState()===3);
+function sndUI(){const on=useYT?(ytOn()||(ytWant&&!ytReady)):useSynth?!!sy:!bgm.paused;snd.textContent=on?'🔊':'🔇';snd.classList.toggle('on',on)}
 function fadeIn(){let v=0;bgm.volume=0;const t=setInterval(()=>{v=Math.min(.4,v+.02);bgm.volume=v;if(v>=.4)clearInterval(t)},100)}
-function toSynth(){useSynth=true;say('🎵 I could not find audio/one-mans-dream.mp3, so a soft placeholder melody plays instead. Add the file next to index.html to hear the real song.');if(!userOff)synthStart();sndUI()}
-function tryNext(){if(srcI<SRC.length-1){srcI++;bgm.src=SRC[srcI];bgm.load();if(!userOff&&started)playMusic(false)}else toSynth()}
+function toYT(){useYT=true;ytInit()}
+function toSynth(){useYT=false;useSynth=true;say('🎵 I could not find audio/one-mans-dream.mp3, so a soft placeholder melody plays instead. Add the file next to index.html to hear the real song.');if(!userOff)synthStart();sndUI()}
+function tryNext(){if(srcI<SRC.length-1){srcI++;bgm.src=SRC[srcI];bgm.load();if(!userOff&&started)playMusic(false)}else toYT()}
 let started=false;
 function playMusic(announce){
   started=true;
+  if(useYT){ytWant=true;if(ytReady)yt.playVideo();sndUI();if(announce)say("🎵 Now playing: One Man's Dream by Yanni. Tap 🔊 at the top to mute.");return}
   if(useSynth){synthStart();sndUI();return}
   bgm.play().then(()=>{fadeIn();sndUI();if(announce)say("🎵 Now playing: One Man's Dream. Tap 🔊 at the top to mute.")}).catch(err=>{sndUI();if(err&&err.name==='NotSupportedError')setTimeout(()=>{if(bgm.error)tryNext()},50)})}
-bgm.addEventListener('error',()=>{if(!useSynth)tryNext()},true);
-snd.onclick=()=>{const on=useSynth?!!sy:!bgm.paused;if(!on){userOff=false;try{localStorage.setItem('musicOff','0')}catch(e){}playMusic(false)}else{if(useSynth)synthStop();else bgm.pause();userOff=true;try{localStorage.setItem('musicOff','1')}catch(e){}sndUI()}};
+bgm.addEventListener('error',()=>{if(!useSynth&&!useYT)tryNext()},true);
+snd.onclick=()=>{const on=useYT?(ytOn()||(ytWant&&!ytReady)):useSynth?!!sy:!bgm.paused;if(!on){userOff=false;try{localStorage.setItem('musicOff','0')}catch(e){}playMusic(false)}else{if(useYT){ytWant=false;if(ytReady)yt.pauseVideo()}else if(useSynth)synthStop();else bgm.pause();userOff=true;try{localStorage.setItem('musicOff','1')}catch(e){}sndUI()}};
 document.addEventListener('pointerdown',function f(e){if(e.target.closest('#snd'))return;document.removeEventListener('pointerdown',f,true);if(userOff)return;playMusic(true)},true);
 sndUI();// ===== guide bot =====
 const BI=[
